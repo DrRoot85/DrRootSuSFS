@@ -1,7 +1,7 @@
-# ReSuSFS (DrRoot85 fork)
+# DrRootSuSFS (ReSuSFS fork)
 
 <p align="center">
-  <img src="docs/banner.png" alt="ReSuSFS banner">
+  <img src="docs/DrRootSuSFS_banner.png" alt="DrRootSuSFS banner">
 </p>
 
 This is a fork of [ReSuSFS](https://github.com/ahmed-alnassif/ReSuSFS) by [Ahmed Al-Nassif](https://github.com/ahmed-alnassif). **Thank you, Ahmed**, for creating ReSuSFS and sharing it. The module, WebUI and scripts are your work.
@@ -11,7 +11,7 @@ ReSuSFS is a KernelSU module and WebUI for managing SuSFS with config files, tog
 ## What this fork changes
 
 - Installs the SuSFS LKM from the newest [susfs4ksu-for-lkm](https://github.com/inforcqb/susfs4ksu-for-lkm/releases) release, pre-releases included
-- Releases are tagged with the SuSFS version, such as `ReSuSFS-v2.4.0-r9`
+- Releases are tagged with the SuSFS version, such as `DrRootSuSFS-v2.4.0-r9`
 - Syncs with the original project automatically
 - Has a separate FinaSU build that uses the SuSFS LKM FinaSU already loaded
 
@@ -31,8 +31,8 @@ ReSuSFS is a KernelSU module and WebUI for managing SuSFS with config files, tog
 
 ## Install
 
-1. Back up your device and your existing ReSuSFS configuration.
-2. Download from [Releases](https://github.com/DrRoot85/ReSuSFS/releases): `ReSuSFS-v…` is the normal build, `ReSuSFS-FinaSU-v…` is for [FinaSU users](#finasu-users-optional).
+1. Back up your device and your existing DrRootSuSFS configuration.
+2. Download from [Releases](https://github.com/DrRoot85/DrRootSuSFS/releases): `DrRootSuSFS-v…` is the normal build, `DrRootSuSFS-FinaSU-v…` is for [FinaSU users](#finasu-users-optional).
 3. Flash it in KernelSU Manager while online.
 4. Reboot.
 
@@ -40,7 +40,7 @@ The LKM may be a pre-release, so have a way to recover from a bootloop.
 
 ## FinaSU users (optional)
 
-FinaSU can load the SuSFS `.ko` itself. To use it, install the `ReSuSFS-FinaSU` build:
+FinaSU can load the SuSFS `.ko` itself. To use it, install the `DrRootSuSFS-FinaSU` build:
 
 1. In FinaSU, add the SuSFS `.ko` that matches your Android and kernel version.
 2. Turn on autoload for it.
