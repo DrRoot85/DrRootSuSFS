@@ -74,18 +74,6 @@ jobs:
           echo "version_changed=false" >> $GITHUB_ENV
         fi
 
-    - name: Download latest SuSFS LKM
-      env:
-        GH_TOKEN: ${{ github.token }}
-        SUSFS_REPO: inforcqb/susfs4ksu-for-lkm
-      run: |
-        set -euo pipefail
-        TAG=$(gh api "repos/$SUSFS_REPO/releases?per_page=30" \
-          --jq 'map(select(.draft | not)) | sort_by(.published_at) | last | .tag_name')
-        echo "Using SuSFS $TAG"
-        gh release download "$TAG" -R "$SUSFS_REPO" \
-          -p '*.ko' -p 'susfs_insmod' -D module/lkm --clobber
-
     - name: Upload artifact
       uses: actions/upload-artifact@v7
       with:
