@@ -1,88 +1,1237 @@
-<!doctype html>
+```html
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>DrRootSuSFS by DrRoot85 | ReSuSFS Fork</title>
-<meta name="claude:search" content="Download page for DrRoot85's fork of ReSuSFS, a SuSFS module for KernelSU. It lists supported GKI kernels and install steps.">
-<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<meta name="theme-color" content="#060b12">
+
+<title>DrRootSuSFS — SuSFS Management, Simplified</title>
+<meta name="description" content="DrRootSuSFS: a modern SuSFS management solution for FinaSU and KernelSU, with WebUI and automatic LKM integration.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+
 <style>
-:root{--bg:#07130c;--ink:#eafff1;--mute:#9dbfa9;--line:#1f4a31;--act:#5dffa0;--on:#04140a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 50% 0,#123a24,var(--bg) 60rem) var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:hidden}
-main{max-width:52rem;margin:auto;padding:2rem 1.25rem;position:relative}
-.hero{width:100%;display:block;border-radius:18px;border:1px solid var(--line);box-shadow:0 0 60px #5dffa033;transition:transform .2s}
-h1{display:flex;align-items:center;gap:.8rem;font:700 clamp(2.6rem,11vw,5rem)/1.1 "Chakra Petch",system-ui,sans-serif;margin:2rem 0 .5rem}
-h1 img{width:1.1em;border-radius:22%;animation:float 4s ease-in-out infinite}
-h2{font:700 1.5rem "Chakra Petch",system-ui,sans-serif;margin:3.5rem 0 .8rem;color:var(--act)}
-a{color:var(--act)}
-.get{display:inline-block;background:var(--act);color:var(--on);padding:.85rem 1.6rem;border-radius:999px;font-weight:600;text-decoration:none;margin-right:1rem;animation:glow 2.4s ease-in-out infinite;transition:transform .2s}
-.get:hover{transform:translateY(-3px) scale(1.03)}
-a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
-table{width:100%;border-collapse:collapse}
-td,th{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line)}
-tr{transition:background .25s}tr:hover{background:#5dffa01a}
-li{margin:.4rem 0}li::marker{color:var(--act);font-weight:700}
-p.m{color:var(--mute)}
-.fly{position:fixed;width:5px;height:5px;border-radius:50%;background:var(--act);box-shadow:0 0 12px 3px #5dffa099;pointer-events:none;animation:fly linear infinite;opacity:0}
-.rise{opacity:0;transform:translateY(28px);transition:.7s ease}.rise.in{opacity:1;transform:none}
-@keyframes float{50%{transform:translateY(-8px)}}
-@keyframes glow{50%{box-shadow:0 0 28px #5dffa0aa}}
-@keyframes fly{20%,70%{opacity:.8}100%{transform:translate(8vw,-45vh)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}.fly{display:none}}
+:root {
+  --bg: #060b12;
+  --surface: #0b1420;
+  --surface2: #101d2a;
+  --line: #1b3040;
+  --text: #edf7ff;
+  --muted: #91a7b9;
+  --cyan: #55e6ff;
+  --green: #6dffb1;
+  --purple: #a78bfa;
+  --mono: "DM Mono", monospace;
+  --heading: "Space Grotesk", sans-serif;
+  --body: "Inter", sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font: 15px/1.7 var(--body);
+  overflow-x: hidden;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 15% 5%, #0c465044, transparent 38%),
+    radial-gradient(ellipse at 90% 35%, #174a3540, transparent 35%),
+    radial-gradient(ellipse at 50% 100%, #29205225, transparent 40%);
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .17;
+  background-image:
+    linear-gradient(#42627b22 1px, transparent 1px),
+    linear-gradient(90deg, #42627b22 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+a {
+  color: var(--cyan);
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+a:hover { color: var(--green); }
+
+button, a { -webkit-tap-highlight-color: transparent; }
+
+:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 4px;
+}
+
+.container {
+  width: min(1120px, calc(100% - 42px));
+  margin-inline: auto;
+}
+
+/* Ambient animation */
+
+.ambient {
+  position: fixed;
+  z-index: -1;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  filter: blur(100px);
+  opacity: .12;
+  pointer-events: none;
+  animation: drift 15s ease-in-out infinite alternate;
+}
+
+.ambient.one {
+  top: 12%;
+  left: -180px;
+  background: var(--cyan);
+}
+
+.ambient.two {
+  right: -180px;
+  top: 50%;
+  background: var(--green);
+  animation-delay: -7s;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(100px, 70px) scale(1.3); }
+}
+
+@keyframes pulse {
+  50% { opacity: .45; box-shadow: 0 0 22px var(--green); }
+}
+
+@keyframes float {
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes shine {
+  to { background-position: 200% center; }
+}
+
+@keyframes rotate {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes particle {
+  0% { transform: translateY(20px); opacity: 0; }
+  20% { opacity: .65; }
+  80% { opacity: .4; }
+  100% { transform: translateY(-100px); opacity: 0; }
+}
+
+/* Navigation */
+
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid #24394a99;
+  background: #060b12dd;
+  backdrop-filter: blur(18px);
+}
+
+.nav {
+  min-height: 72px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--text);
+  font: 700 19px var(--heading);
+  letter-spacing: -.5px;
+}
+
+.brand img {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  border-radius: 10px;
+  filter: drop-shadow(0 0 10px #55e6ff44);
+}
+
+.brand span { color: var(--cyan); }
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.nav-links a { color: var(--muted); }
+.nav-links a:hover { color: var(--cyan); }
+
+.nav-links .nav-cta {
+  color: var(--bg);
+  background: var(--cyan);
+  padding: 9px 15px;
+  border-radius: 7px;
+}
+
+/* Hero */
+
+.hero {
+  min-height: 600px;
+  display: flex;
+  align-items: center;
+  padding: 75px 0 65px;
+  position: relative;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 55px;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--green);
+  border: 1px solid #6dffb133;
+  background: #6dffb10b;
+  border-radius: 50px;
+  padding: 7px 13px;
+  font: 11px var(--mono);
+  letter-spacing: .7px;
+  margin-bottom: 24px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  background: var(--green);
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+h1 {
+  font: 700 clamp(45px, 7vw, 78px)/1.03 var(--heading);
+  letter-spacing: -3px;
+  margin: 0 0 23px;
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, var(--cyan), var(--green), #c0f9e0, var(--cyan));
+  background-size: 200% auto;
+  color: transparent;
+  background-clip: text;
+  -webkit-background-clip: text;
+  animation: shine 6s linear infinite;
+}
+
+.hero-description {
+  color: var(--muted);
+  font-size: 16px;
+  max-width: 550px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+  margin-top: 30px;
+}
+
+.btn {
+  min-height: 47px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 11px 19px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .25s ease;
+}
+
+.btn-primary {
+  background: linear-gradient(110deg, var(--cyan), var(--green));
+  color: #041019;
+  box-shadow: 0 0 25px #55e6ff22;
+}
+
+.btn-secondary {
+  color: var(--text);
+  border: 1px solid var(--line);
+  background: #ffffff05;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px #55e6ff22;
+}
+
+.btn-primary:hover { color: #041019; }
+
+.hero-visual {
+  position: relative;
+  animation: float 6s ease-in-out infinite;
+}
+
+.hero-visual::before {
+  content: "";
+  position: absolute;
+  inset: -15px;
+  border: 1px solid #55e6ff22;
+  border-radius: 18px;
+  transform: rotate(-3deg);
+}
+
+.hero-banner {
+  position: relative;
+  width: 100%;
+  display: block;
+  border-radius: 13px;
+  border: 1px solid #315267;
+  box-shadow: 0 25px 90px #000b, 0 0 35px #55e6ff13;
+}
+
+/* Floating particles */
+
+.particles {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  bottom: 0;
+  width: 3px;
+  height: 3px;
+  background: var(--cyan);
+  border-radius: 50%;
+  box-shadow: 0 0 10px var(--cyan);
+  animation: particle linear infinite;
+}
+
+/* Sections */
+
+section {
+  padding: 75px 0;
+  border-top: 1px solid #20334488;
+}
+
+.section-heading {
+  max-width: 680px;
+  margin-bottom: 35px;
+}
+
+.kicker {
+  font: 11px var(--mono);
+  letter-spacing: 2px;
+  color: var(--cyan);
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+h2 {
+  font: 700 clamp(27px, 4vw, 39px)/1.2 var(--heading);
+  letter-spacing: -1.2px;
+  margin: 0 0 13px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  margin: 0;
+}
+
+/* Stats */
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 55px;
+}
+
+.stat {
+  position: relative;
+  padding: 22px;
+  background: linear-gradient(145deg, #122231, #0a121d);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  overflow: hidden;
+  transition: .3s ease;
+}
+
+.stat::after {
+  content: "";
+  position: absolute;
+  width: 90px;
+  height: 90px;
+  right: -45px;
+  top: -45px;
+  background: var(--cyan);
+  opacity: .07;
+  filter: blur(25px);
+  border-radius: 50%;
+}
+
+.stat:hover {
+  transform: translateY(-5px);
+  border-color: #55e6ff77;
+}
+
+.stat strong {
+  display: block;
+  font: 700 27px var(--heading);
+  color: var(--cyan);
+}
+
+.stat span {
+  display: block;
+  margin-top: 6px;
+  color: var(--muted);
+  font: 10px var(--mono);
+  text-transform: uppercase;
+}
+
+/* Cards */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.card {
+  padding: 23px;
+  background: linear-gradient(145deg, #111f2c, #0a121c);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  transition: .3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(circle at 20% 0, #55e6ff18, transparent 70%);
+  transition: .3s ease;
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  border-color: #55e6ff66;
+  box-shadow: 0 15px 40px #0005;
+}
+
+.card:hover::before { opacity: 1; }
+
+.card-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border-radius: 10px;
+  background: #55e6ff12;
+  border: 1px solid #55e6ff25;
+  color: var(--cyan);
+  font: 19px var(--mono);
+  margin-bottom: 18px;
+}
+
+.card h3 {
+  position: relative;
+  font: 600 17px var(--heading);
+  margin: 0 0 9px;
+}
+
+.card p {
+  position: relative;
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Architecture */
+
+.architecture {
+  max-width: 750px;
+  margin: auto;
+  padding: 25px;
+  background: #0a131e;
+  border: 1px solid var(--line);
+  border-radius: 13px;
+}
+
+.arch-node {
+  padding: 21px;
+  text-align: center;
+  border: 1px solid #294458;
+  background: linear-gradient(110deg, #102233, #0d1a26);
+  border-radius: 9px;
+  transition: .3s;
+}
+
+.arch-node:hover {
+  border-color: var(--cyan);
+  box-shadow: 0 0 25px #55e6ff13;
+}
+
+.arch-node.highlight {
+  border-color: #55e6ff66;
+  background: linear-gradient(110deg, #123346, #102b27);
+}
+
+.arch-node strong {
+  display: block;
+  font: 600 16px var(--heading);
+  margin-bottom: 5px;
+}
+
+.arch-node small {
+  color: var(--muted);
+  font: 11px var(--mono);
+}
+
+.arch-arrow {
+  text-align: center;
+  padding: 10px;
+  color: var(--cyan);
+  font: 20px var(--mono);
+  text-shadow: 0 0 12px var(--cyan);
+}
+
+/* Compatibility */
+
+.table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 400px;
+  background: #0a131e;
+}
+
+th, td {
+  text-align: left;
+  padding: 15px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  color: var(--cyan);
+  font: 11px var(--mono);
+  text-transform: uppercase;
+  background: #11202d;
+}
+
+td {
+  font-size: 13px;
+  color: var(--muted);
+}
+
+tr:last-child td { border-bottom: 0; }
+tbody tr { transition: .2s; }
+tbody tr:hover td { background: #142638; color: var(--text); }
+
+.note {
+  margin-top: 18px;
+  padding: 17px 19px;
+  border: 1px solid #78603366;
+  background: #241d1244;
+  color: #d9c79f;
+  border-radius: 9px;
+  font-size: 12px;
+}
+
+/* Build variants */
+
+.builds {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.build {
+  position: relative;
+  padding: 27px;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, #122231, #0a131d);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.build:hover {
+  transform: translateY(-5px);
+  border-color: var(--cyan);
+}
+
+.build-label {
+  display: inline-block;
+  padding: 5px 9px;
+  color: var(--green);
+  background: #6dffb10c;
+  border: 1px solid #6dffb133;
+  border-radius: 5px;
+  font: 10px var(--mono);
+  margin-bottom: 17px;
+}
+
+.build h3 {
+  font: 700 23px var(--heading);
+  margin: 0 0 10px;
+}
+
+.build p {
+  color: var(--muted);
+  font-size: 13px;
+  min-height: 65px;
+}
+
+.build a {
+  display: inline-block;
+  font-weight: 600;
+  font-size: 13px;
+  margin-top: 12px;
+}
+
+/* Installation */
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+}
+
+.step {
+  padding: 23px;
+  background: #0d1824;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.step-number {
+  color: var(--cyan);
+  font: 500 27px var(--mono);
+  margin-bottom: 16px;
+}
+
+.step h3 {
+  font: 600 17px var(--heading);
+  margin: 0 0 8px;
+}
+
+.step p {
+  color: var(--muted);
+  font-size: 13px;
+  margin: 0;
+}
+
+/* Release */
+
+.release-box {
+  padding: 30px;
+  border: 1px solid #55e6ff55;
+  background:
+    radial-gradient(ellipse at 90% 0, #55e6ff19, transparent 55%),
+    linear-gradient(120deg, #102535, #0b1722);
+  border-radius: 13px;
+  position: relative;
+  overflow: hidden;
+}
+
+.release-box::after {
+  content: "";
+  position: absolute;
+  width: 180px;
+  height: 180px;
+  right: -80px;
+  bottom: -100px;
+  border: 1px solid #55e6ff33;
+  border-radius: 50%;
+  box-shadow: 0 0 0 20px #55e6ff08, 0 0 0 40px #55e6ff05;
+}
+
+.release-version {
+  color: var(--green);
+  font: 700 clamp(30px, 5vw, 48px) var(--heading);
+  margin: 10px 0;
+}
+
+.release-box p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* Credits and footer */
+
+.credits {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.credit {
+  flex: 1 1 220px;
+  padding: 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.credit strong {
+  display: block;
+  color: var(--text);
+  font: 600 15px var(--heading);
+  margin-bottom: 7px;
+}
+
+.footer {
+  border-top: 1px solid var(--line);
+  padding: 28px 0;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.footer-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.footer-brand {
+  font: 600 14px var(--heading);
+  color: var(--text);
+}
+
+.footer-brand span { color: var(--cyan); }
+
+/* Reveal animation */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 800px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 35px; }
+  .hero { min-height: auto; padding: 65px 0; }
+  .hero-visual { max-width: 650px; }
+  .stats { grid-template-columns: repeat(2, 1fr); }
+  .cards { grid-template-columns: repeat(2, 1fr); }
+  .nav-links { gap: 13px; }
+  .nav-links a:nth-child(2),
+  .nav-links a:nth-child(3) { display: none; }
+}
+
+@media (max-width: 560px) {
+  .container { width: calc(100% - 30px); }
+  .nav { min-height: 64px; }
+  .brand { font-size: 16px; }
+  .brand img { width: 31px; height: 31px; }
+  .nav-links { font-size: 11px; }
+  .hero { padding: 50px 0; }
+  h1 { letter-spacing: -2px; }
+  section { padding: 55px 0; }
+  .cards, .builds, .steps { grid-template-columns: 1fr; }
+  .build p { min-height: 0; }
+  .architecture { padding: 13px; }
+  .footer-inner { flex-direction: column; align-items: flex-start; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+  .reveal { opacity: 1; transform: none; }
+}
 </style>
 </head>
+
 <body>
+
+<div class="ambient one"></div>
+<div class="ambient two"></div>
+<div class="particles" id="particles"></div>
+
+<header class="header">
+  <div class="container nav">
+    <a class="brand" href="#">
+      <img src="logo.png" alt="">
+      DrRoot<span>SuSFS</span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#features">Features</a>
+      <a href="#compatibility">Compatibility</a>
+      <a href="#install">Install</a>
+      <a href="#credits">Credits</a>
+      <a class="nav-cta" href="https://github.com/DrRoot85/DrRootSuSFS/releases">
+        Download ↗
+      </a>
+    </nav>
+  </div>
+</header>
+
 <main>
-<img class="hero" src="banner.png" alt="DrRootSuSFS banner: root hiding made simple">
-<h1><img src="logo.png" alt="">DrRootSuSFS</h1>
-<p>SuSFS for KernelSU, with built-in and LKM support. This fork installs the newest SuSFS LKM, pre-releases included.</p>
-<p><a class="get" href="https://github.com/DrRoot85/DrRootSuSFS/releases">Get the latest release</a> <a href="https://github.com/DrRoot85/DrRootSuSFS">Source code</a></p>
 
-<h2>Supported kernels for the LKM</h2>
-<table>
-<tr><th>Android</th><th>Kernel</th></tr>
-<tr><td>12</td><td>5.10</td></tr>
-<tr><td>13</td><td>5.10, 5.15</td></tr>
-<tr><td>14</td><td>5.15, 6.1</td></tr>
-<tr><td>15</td><td>6.6</td></tr>
-<tr><td>16</td><td>6.12</td></tr>
-<tr><td>17</td><td>6.18</td></tr>
-</table>
-<p class="m">arm64 only. Kernels with SuSFS built in don’t download the LKM.</p>
+<div class="container">
 
-<h2>Install</h2>
-<ol>
-<li>Back up your device and your existing DrRootSuSFS configuration.</li>
-<li>Download the zip from the releases page.</li>
-<li>Install it from the KernelSU app’s Modules screen, while online.</li>
-<li>Reboot.</li>
-</ol>
-<p class="m">The LKM may be a pre-release. Have a way to recover from a bootloop.</p>
+  <!-- HERO -->
+  <section class="hero" style="border:0">
+    <div class="hero-grid">
 
-<h2>Using FinaSU? (optional)</h2>
-<p><a href="https://github.com/LyraVoid/FinaSU">FinaSU</a> can load the SuSFS <code>.ko</code> itself. Install the <code>DrRootSuSFS-FinaSU</code> build, then:</p>
-<ol>
-<li>In FinaSU, add the <code>.ko</code> that matches your Android and kernel version.</li>
-<li>Turn on autoload for it.</li>
-<li>Reboot.</li>
-</ol>
-<p class="m">The FinaSU build uses an already loaded SuSFS LKM. If none is loaded, it loads its own.</p>
+      <div>
+        <div class="status">
+          <span class="status-dot"></span>
+          OPEN SOURCE · ANDROID ROOT
+        </div>
 
-<h2>Credits</h2>
-<p>A fork of <a href="https://github.com/ahmed-alnassif/ReSuSFS">ReSuSFS</a> by ahmed-alnassif. The LKM comes from <a href="https://github.com/inforcqb/susfs4ksu-for-lkm">susfs4ksu-for-lkm</a> by inforcqb. Thanks also to <a href="https://github.com/tiann/KernelSU">KernelSU</a> by tiann and <a href="https://github.com/LyraVoid/FinaSU">FinaSU</a> by LyraVoid.</p>
+        <h1>
+          SuSFS<br>
+          <span class="gradient-text">Made Simple.</span>
+        </h1>
+
+        <p class="hero-description">
+          A powerful and flexible SuSFS management solution for
+          KernelSU and FinaSU. Manage configurations, built-in
+          scripts, and LKM integration through one intuitive WebUI.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary"
+             href="https://github.com/DrRoot85/DrRootSuSFS/releases">
+            Download latest release ↗
+          </a>
+
+          <a class="btn btn-secondary"
+             href="https://github.com/DrRoot85/DrRootSuSFS">
+            Explore source code
+          </a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img class="hero-banner"
+             src="banner.png"
+             alt="DrRootSuSFS project banner">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat reveal">
+      <strong>02</strong>
+      <span>Build variants</span>
+    </div>
+    <div class="stat reveal">
+      <strong>ARM64</strong>
+      <span>Architecture</span>
+    </div>
+    <div class="stat reveal">
+      <strong>5.10–6.18</strong>
+      <span>Upstream LKM kernel range</span>
+    </div>
+    <div class="stat reveal">
+      <strong>GPL-3.0</strong>
+      <span>Open source license</span>
+    </div>
+  </div>
+
+  <!-- FEATURES -->
+  <section id="features">
+    <div class="section-heading reveal">
+      <div class="kicker">01 / What it offers</div>
+      <h2>Everything in one place.</h2>
+      <p>
+        A streamlined management experience with tools that make
+        working with SuSFS easier.
+      </p>
+    </div>
+
+    <div class="cards">
+
+      <article class="card reveal">
+        <div class="card-icon">⌘</div>
+        <h3>Modern WebUI</h3>
+        <p>Manage your SuSFS configuration through an intuitive interface.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-icon">↯</div>
+        <h3>LKM Integration</h3>
+        <p>Integration with the upstream SuSFS loadable kernel module.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-icon">{ }</div>
+        <h3>Built-in Scripts</h3>
+        <p>Additional management scripts and configurable functionality.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-icon">◈</div>
+        <h3>UserHub</h3>
+        <p>Create, edit, execute, and organize your own scripts.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-icon">⟳</div>
+        <h3>Backup & Restore</h3>
+        <p>Preserve and restore your module configurations.</p>
+      </article>
+
+      <article class="card reveal">
+        <div class="card-icon">⚙</div>
+        <h3>Flexible Configuration</h3>
+        <p>Control your setup without manually editing every configuration file.</p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section>
+    <div class="section-heading reveal">
+      <div class="kicker">02 / How it works</div>
+      <h2>One management layer. Kernel-level integration.</h2>
+      <p>
+        DrRootSuSFS handles management and configuration.
+        The SuSFS LKM provides the kernel-side functionality.
+      </p>
+    </div>
+
+    <div class="architecture reveal">
+      <div class="arch-node">
+        <strong>DrRootSuSFS</strong>
+        <small>WebUI · Configuration · Built-in scripts</small>
+      </div>
+
+      <div class="arch-arrow">↓</div>
+
+      <div class="arch-node highlight">
+        <strong>SuSFS LKM</strong>
+        <small>susfs4ksu-for-lkm · Kernel module (.ko)</small>
+      </div>
+
+      <div class="arch-arrow">↓</div>
+
+      <div class="arch-node">
+        <strong>GKI Kernel</strong>
+        <small>Kernel interfaces · Hooks · SuSFS functionality</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPATIBILITY -->
+  <section id="compatibility">
+    <div class="section-heading reveal">
+      <div class="kicker">03 / Compatibility</div>
+      <h2>Know your kernel.</h2>
+      <p>
+        The following mappings are based on the compatibility
+        information provided for the upstream LKM project.
+        Always verify your device's actual kernel and KMI.
+      </p>
+    </div>
+
+    <div class="table-wrap reveal">
+      <table>
+        <thead>
+          <tr>
+            <th>Android</th>
+            <th>Kernel versions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Android 12</td><td>5.10</td></tr>
+          <tr><td>Android 13</td><td>5.10 · 5.15</td></tr>
+          <tr><td>Android 14</td><td>5.15 · 6.1</td></tr>
+          <tr><td>Android 15</td><td>6.6</td></tr>
+          <tr><td>Android 16</td><td>6.12</td></tr>
+          <tr><td>Android 17</td><td>6.18</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="note reveal">
+      <strong>Compatibility note:</strong>
+      ARM64 only. Kernel version alone does not guarantee compatibility.
+      Check the supported KMI and device requirements before installing.
+    </div>
+
+    <p style="color:var(--muted);font-size:12px;margin-top:15px">
+      Upstream:
+      <a href="https://github.com/inforcqb/susfs4ksu-for-lkm">
+        susfs4ksu-for-lkm ↗
+      </a>
+    </p>
+  </section>
+
+  <!-- BUILDS -->
+  <section>
+    <div class="section-heading reveal">
+      <div class="kicker">04 / Choose your build</div>
+      <h2>Built for your root manager.</h2>
+      <p>
+        Two variants. Choose the one that matches your LKM loading setup.
+      </p>
+    </div>
+
+    <div class="builds">
+
+      <div class="build reveal">
+        <span class="build-label">STANDARD</span>
+        <h3>DrRootSuSFS</h3>
+        <p>
+          The standard build for KernelSU, including normal
+          SuSFS LKM integration and management.
+        </p>
+        <a href="https://github.com/DrRoot85/DrRootSuSFS/releases">
+          Get standard build ↗
+        </a>
+      </div>
+
+      <div class="build reveal">
+        <span class="build-label">FINASU EDITION</span>
+        <h3>DrRootSuSFS-FinaSU</h3>
+        <p>
+          For FinaSU users who load the compatible SuSFS LKM
+          through FinaSU. This build expects the LKM to be
+          loaded externally.
+        </p>
+        <a href="https://github.com/DrRoot85/DrRootSuSFS/releases">
+          Get FinaSU build ↗
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INSTALL -->
+  <section id="install">
+    <div class="section-heading reveal">
+      <div class="kicker">05 / Quick start</div>
+      <h2>Up and running in three steps.</h2>
+      <p>Prepare your device before installing or updating.</p>
+    </div>
+
+    <div class="steps">
+
+      <div class="step reveal">
+        <div class="step-number">01</div>
+        <h3>Prepare</h3>
+        <p>Back up your device, module configuration, and recovery-critical partitions.</p>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-number">02</div>
+        <h3>Install</h3>
+        <p>Download the correct ZIP and install it through your root manager.</p>
+      </div>
+
+      <div class="step reveal">
+        <div class="step-number">03</div>
+        <h3>Reboot</h3>
+        <p>Reboot and verify that the module and compatible LKM are loaded.</p>
+      </div>
+
+    </div>
+
+    <div class="note reveal">
+      <strong>Important:</strong>
+      Kernel modules can cause boot problems when incompatible.
+      Keep a recovery method available before installing or updating.
+    </div>
+  </section>
+
+  <!-- RELEASE -->
+  <section>
+    <div class="section-heading reveal">
+      <div class="kicker">06 / Releases</div>
+      <h2>Stay up to date.</h2>
+      <p>
+        Release packages follow the upstream SuSFS LKM version.
+        Check GitHub for the latest available build.
+      </p>
+    </div>
+
+    <div class="release-box reveal">
+      <div class="kicker">CURRENT RELEASE REFERENCE</div>
+      <div class="release-version">v2.4.0-r9</div>
+      <p>
+        Upstream SuSFS LKM version used in the latest release
+        update on December 30, 2026.
+      </p>
+
+      <a class="btn btn-primary"
+         href="https://github.com/DrRoot85/DrRootSuSFS/releases">
+        Explore all releases ↗
+      </a>
+    </div>
+  </section>
+
+  <!-- CREDITS -->
+  <section id="credits">
+    <div class="section-heading reveal">
+      <div class="kicker">07 / Acknowledgements</div>
+      <h2>Built on the work of others.</h2>
+      <p>
+        This fork builds upon existing open-source projects.
+        Original authorship and attribution are preserved.
+      </p>
+    </div>
+
+    <div class="credits">
+      <div class="credit reveal">
+        <strong>ReSuSFS</strong>
+        Original project by
+        <a href="https://github.com/ahmed-alnassif/ReSuSFS">
+          Ahmed Al-Nassif ↗
+        </a>
+      </div>
+
+      <div class="credit reveal">
+        <strong>SuSFS LKM</strong>
+        Upstream implementation by
+        <a href="https://github.com/inforcqb/susfs4ksu-for-lkm">
+          inforcqb ↗
+        </a>
+      </div>
+
+      <div class="credit reveal">
+        <strong>KernelSU</strong>
+        Root solution by
+        <a href="https://github.com/tiann/KernelSU">
+          tiann ↗
+        </a>
+      </div>
+
+      <div class="credit reveal">
+        <strong>FinaSU</strong>
+        Root solution by
+        <a href="https://github.com/LyraVoid/FinaSU">
+          LyraVoid ↗
+        </a>
+      </div>
+    </div>
+  </section>
+
+</div>
 </main>
+
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="footer-brand">
+      DrRoot<span>SuSFS</span>
+      <div style="font:10px var(--mono);color:var(--muted);margin-top:4px">
+        SuSFS Management, Simplified.
+      </div>
+    </div>
+
+    <div>
+      <a href="https://github.com/DrRoot85/DrRootSuSFS">GitHub</a>
+      &nbsp; · &nbsp;
+      <a href="https://github.com/DrRoot85/DrRootSuSFS/releases">Releases</a>
+      &nbsp; · &nbsp;
+      GPL-3.0
+    </div>
+  </div>
+</footer>
+
 <script>
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!still&&'IntersectionObserver'in window){
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}));
-  document.querySelectorAll('h2,table,ol,h2+p').forEach(el=>{el.classList.add('rise');io.observe(el)});
-  for(let i=0;i<18;i++){const f=document.createElement('i');f.className='fly';f.style.cssText=`left:${Math.random()*100}%;top:${30+Math.random()*70}%;animation-duration:${6+Math.random()*8}s;animation-delay:${Math.random()*8}s`;document.body.append(f)}
-  const h=document.querySelector('.hero');
-  h.onpointermove=e=>{const r=h.getBoundingClientRect();h.style.transform=`perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*5}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*5}deg)`};
-  h.onpointerleave=()=>h.style.transform='';
+const reduceMotion = window.matchMedia(
+  "(prefers-reduced-motion: reduce)"
+).matches;
+
+/* Scroll reveal */
+if (!reduceMotion && "IntersectionObserver" in window) {
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("show");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll(".reveal").forEach(el => {
+    observer.observe(el);
+  });
+} else {
+  document.querySelectorAll(".reveal").forEach(el => {
+    el.classList.add("show");
+  });
+}
+
+/* Ambient particles */
+if (!reduceMotion) {
+  const container = document.getElementById("particles");
+
+  for (let i = 0; i < 24; i++) {
+    const particle = document.createElement("span");
+    particle.className = "particle";
+    particle.style.left = Math.random() * 100 + "%";
+    particle.style.animationDuration = (7 + Math.random() * 12) + "s";
+    particle.style.animationDelay = (Math.random() * 10) + "s";
+    container.appendChild(particle);
+  }
 }
 </script>
+
 </body>
 </html>
+```
