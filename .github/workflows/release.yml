@@ -83,10 +83,10 @@ jobs:
       run: |
         set -euo pipefail
         SUSFS_TAG=$(gh api "repos/inforcqb/susfs4ksu-for-lkm/releases?per_page=1" --jq '.[0].tag_name')
-        TAG="${VERSION}-${SUSFS_TAG##*-}"
+        TAG="$SUSFS_TAG"
         echo "TAG=$TAG" >> "$GITHUB_ENV"
         echo "SUSFS_TAG=$SUSFS_TAG" >> "$GITHUB_ENV"
-        if [ "$FORCE" = "true" ] || ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+        if [ "$FORCE" = "true" ] || [ "$version_changed" = "true" ] || ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
           echo "publish=true" >> "$GITHUB_ENV"
         else
           echo "publish=false" >> "$GITHUB_ENV"
@@ -109,6 +109,8 @@ jobs:
         cd ${{ env.MODULE_NAME }}
         zip -9 -r ../${{ env.ZIP_NAME }}.zip .
         cd ..
+        # Named copy with the SuSFS number; the plain name keeps update links working
+        cp "${ZIP_NAME}.zip" "${ZIP_NAME}-${SUSFS_TAG}.zip"
 
     - name: Generate changelog
       id: changelog
@@ -147,7 +149,7 @@ jobs:
       with:
         files: "*.zip"
         tag_name: "${{ env.TAG }}"
-        name: "ReSuSFS ${{ env.TAG }}"
+        name: "ReSuSFS-${{ env.TAG }}"
         body_path: changelog_body.md
         draft: false
         prerelease: false
