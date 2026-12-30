@@ -141,7 +141,7 @@ jobs:
     - name: Add releases link to notes
       if: env.publish == 'true'
       run: |
-        printf '\n\nSuSFS LKM: %s\n\n[All releases](https://github.com/%s/releases)\n' "$SUSFS_TAG" "$GITHUB_REPOSITORY" >> changelog_body.md
+        printf '\n\nFork of [ReSuSFS](https://github.com/ahmed-alnassif/ReSuSFS) by ahmed-alnassif.\n\nSuSFS LKM: %s\n\n[All releases](https://github.com/%s/releases)\n' "$SUSFS_TAG" "$GITHUB_REPOSITORY" >> changelog_body.md
 
     - name: Publish release
       if: env.publish == 'true'
