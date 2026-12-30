@@ -1,5 +1,5 @@
 diff --git a/.github/workflows/release.yml b/.github/workflows/release.yml
-index b5e2e29..b402fc4 100644
+index b5e2e29..7eb210f 100644
 --- a/.github/workflows/release.yml
 +++ b/.github/workflows/release.yml
 @@ -13,6 +13,8 @@ on:
@@ -22,10 +22,10 @@ index b5e2e29..b402fc4 100644
 +      run: |
 +        set -euo pipefail
 +        SUSFS_TAG=$(gh api "repos/inforcqb/susfs4ksu-for-lkm/releases?per_page=1" --jq '.[0].tag_name')
-+        TAG="${VERSION}-${SUSFS_TAG##*-}"
++        TAG="$SUSFS_TAG"
 +        echo "TAG=$TAG" >> "$GITHUB_ENV"
 +        echo "SUSFS_TAG=$SUSFS_TAG" >> "$GITHUB_ENV"
-+        if [ "$FORCE" = "true" ] || ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
++        if [ "$FORCE" = "true" ] || [ "$version_changed" = "true" ] || ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
 +          echo "publish=true" >> "$GITHUB_ENV"
 +        else
 +          echo "publish=false" >> "$GITHUB_ENV"
@@ -34,10 +34,11 @@ index b5e2e29..b402fc4 100644
      - name: Upload artifact
        uses: actions/upload-artifact@v7
        with:
-@@ -92,56 +110,22 @@ jobs:
+@@ -91,57 +109,25 @@ jobs:
+         cd ${{ env.MODULE_NAME }}
          zip -9 -r ../${{ env.ZIP_NAME }}.zip .
          cd ..
- 
+-
 -    - name: Upload to Telegram
 -      env:
 -        BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
@@ -73,7 +74,9 @@ index b5e2e29..b402fc4 100644
 -          [Commit]($COMMIT_URL) • [CI \#$RUN_NUMBER]($RUN_URL)  " \
 -          -F "parse_mode=MarkdownV2" \
 -          "https://api.telegram.org/bot$BOT_TOKEN/sendDocument"
--
++        # Named copy with the SuSFS number; the plain name keeps update links working
++        cp "${ZIP_NAME}.zip" "${ZIP_NAME}-${SUSFS_TAG}.zip"
+ 
      - name: Generate changelog
        id: changelog
 -      if: env.version_changed == 'true' || inputs.force_release
@@ -97,7 +100,7 @@ index b5e2e29..b402fc4 100644
        run: |
          { echo -e "\n## [${VERSION}] - $(date +%Y-%m-%d)\n"; tail -n +2 changelog_body.md; cat CHANGELOG.md; } > CHANGELOG.tmp && mv CHANGELOG.tmp CHANGELOG.md
  
-@@ -152,22 +136,18 @@ jobs:
+@@ -152,22 +138,18 @@ jobs:
          git commit -m "docs: update CHANGELOG.md for ${VERSION}"
          git push
  
@@ -106,7 +109,7 @@ index b5e2e29..b402fc4 100644
 +    - name: Add releases link to notes
 +      if: env.publish == 'true'
 +      run: |
-+        printf '\n\nSuSFS LKM: %s\n\n[All releases](https://github.com/%s/releases)\n' "$SUSFS_TAG" "$GITHUB_REPOSITORY" >> changelog_body.md
++        printf '\n\nFork of [ReSuSFS](https://github.com/ahmed-alnassif/ReSuSFS) by ahmed-alnassif.\n\nSuSFS LKM: %s\n\n[All releases](https://github.com/%s/releases)\n' "$SUSFS_TAG" "$GITHUB_REPOSITORY" >> changelog_body.md
 +
 +    - name: Publish release
 +      if: env.publish == 'true'
@@ -116,7 +119,7 @@ index b5e2e29..b402fc4 100644
 -        tag_name: "${{ env.VERSION }}"
 -        name: "ReSuSFS ${{ env.VERSION }}"
 +        tag_name: "${{ env.TAG }}"
-+        name: "ReSuSFS ${{ env.TAG }}"
++        name: "ReSuSFS-${{ env.TAG }}"
          body_path: changelog_body.md
          draft: false
          prerelease: false
@@ -129,6 +132,17 @@ index b5e2e29..b402fc4 100644
 -        tag_name: "${{ env.VERSION }}"
 -        name: "ReSuSFS ${{ env.VERSION }}"
 -        body_path: changelog_body.md
+diff --git a/README.md b/README.md
+index 472c063..5d73749 100644
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,6 @@
++> This is a fork of [ReSuSFS](https://github.com/ahmed-alnassif/ReSuSFS) by ahmed-alnassif. All credit for the original module goes to the author.
++> This fork installs the SuSFS LKM from the newest [susfs4ksu-for-lkm](https://github.com/inforcqb/susfs4ksu-for-lkm/releases) release, pre-releases included.
++
+ # ReSuSFS
+ 
+ <p align="center">
 diff --git a/module/utils.sh b/module/utils.sh
 index 8e4c38e..712d276 100755
 --- a/module/utils.sh
