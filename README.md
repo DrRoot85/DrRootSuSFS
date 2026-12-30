@@ -16,7 +16,7 @@ ReSuSFS is a KernelSU module and WebUI for managing SuSFS with config files, tog
 
 ## Requirements
 
-- [KernelSU](https://kernelsu.org)
+- [KernelSU](https://kernelsu.org) or [FinaSU](https://github.com/LyraVoid/FinaSU), a KernelSU-based root solution
 - For SuSFS, either a kernel with it built in, or an arm64 GKI kernel supported by the LKM:
 
 | Android | Kernel |
