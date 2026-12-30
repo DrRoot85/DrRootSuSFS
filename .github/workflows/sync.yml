@@ -1,0 +1,48 @@
+name: Sync upstream
+
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency: sync-upstream
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+      with:
+        ref: dev
+        fetch-depth: 0
+        # The default token can't push changes to workflow files
+        token: ${{ secrets.SYNC_TOKEN }}
+
+    - name: Merge upstream and apply my patch
+      run: |
+        set -euo pipefail
+        PATCH=.github/patches/my-changes.patch
+
+        git config user.name "github-actions[bot]"
+        git config user.email "github-actions[bot]@users.noreply.github.com"
+
+        git fetch --no-tags https://github.com/ahmed-alnassif/ReSuSFS dev
+        if git merge-base --is-ancestor FETCH_HEAD HEAD; then
+          echo "Nothing new upstream"
+          exit 0
+        fi
+
+        git merge --no-commit --no-ff -X theirs FETCH_HEAD
+
+        # Start from upstream's copy of each patched file, then apply my edits
+        for f in $(git apply --numstat "$PATCH" | cut -f3); do
+          git checkout FETCH_HEAD -- "$f"
+        done
+        git apply --3way --index "$PATCH"
+
+        git commit -m "chore: sync upstream and apply my patch"
+        git push origin dev
