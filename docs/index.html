@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ReSuSFS by DrRoot85</title>
+<meta name="claude:search" content="Download page for DrRoot85's fork of ReSuSFS, a SuSFS module for KernelSU. It lists supported GKI kernels and install steps.">
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2f6;--ink:#14213d;--mute:#4f5d75;--line:#c3cedb;--act:#1746a2;--on:#fff;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a2e;--ink:#e8eefb;--mute:#a4b3cc;--line:#2d3b59;--act:#8fb4ff;--on:#0c1730;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101a2e;--ink:#e8eefb;--mute:#a4b3cc;--line:#2d3b59;--act:#8fb4ff;--on:#0c1730;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+main{max-width:44rem;margin:auto;padding:3rem 1.25rem}
+h1{font:700 clamp(3rem,14vw,6rem)/1 "Chakra Petch",system-ui,sans-serif;margin:0 0 1rem}
+h2{font:700 1.5rem "Chakra Petch",system-ui,sans-serif;margin:3rem 0 .5rem}
+a{color:var(--act)}
+.get{display:inline-block;background:var(--act);color:var(--on);padding:.8rem 1.4rem;font-weight:600;text-decoration:none;margin-right:1rem}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+table{width:100%;border-collapse:collapse}
+td,th{text-align:left;padding:.45rem 0;border-bottom:1px solid var(--line)}
+p.m{color:var(--mute)}
+</style>
+</head>
+<body>
+<main>
+<h1>ReSuSFS</h1>
+<p>SuSFS for KernelSU, with built-in and LKM support. This fork installs the newest SuSFS LKM, pre-releases included.</p>
+<p><a class="get" href="https://github.com/DrRoot85/ReSuSFS/releases">Get the latest release</a> <a href="https://github.com/DrRoot85/ReSuSFS">Source code</a></p>
+
+<h2>Supported kernels for the LKM</h2>
+<table>
+<tr><th>Android</th><th>Kernel</th></tr>
+<tr><td>12</td><td>5.10</td></tr>
+<tr><td>13</td><td>5.10, 5.15</td></tr>
+<tr><td>14</td><td>5.15, 6.1</td></tr>
+<tr><td>15</td><td>6.6</td></tr>
+<tr><td>16</td><td>6.12</td></tr>
+<tr><td>17</td><td>6.18</td></tr>
+</table>
+<p class="m">arm64 only. Kernels with SuSFS built in don’t download the LKM.</p>
+
+<h2>Install</h2>
+<ol>
+<li>Back up your device and your existing ReSuSFS configuration.</li>
+<li>Download the zip from the releases page.</li>
+<li>Install it from the KernelSU app’s Modules screen, while online.</li>
+<li>Reboot.</li>
+</ol>
+<p class="m">The LKM may be a pre-release. Have a way to recover from a bootloop.</p>
+
+<h2>Credits</h2>
+<p>A fork of <a href="https://github.com/ahmed-alnassif/ReSuSFS">ReSuSFS</a> by ahmed-alnassif. The LKM comes from <a href="https://github.com/inforcqb/susfs4ksu-for-lkm">susfs4ksu-for-lkm</a> by inforcqb.</p>
+</main>
+</body>
+</html>
