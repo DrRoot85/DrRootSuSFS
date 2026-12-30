@@ -140,8 +140,20 @@ download_susfs_guard_lkm() {
 		return 1
 	}
 
-	base_url="https://github.com/inforcqb/susfs4ksu-lkm/releases/latest/download"
 	dest_dir="/data/local/tmp"
+
+	# Newest release, pre-releases included (/releases/latest skips them)
+	local repo="inforcqb/susfs4ksu-for-lkm" tag
+	download_file "https://api.github.com/repos/$repo/releases?per_page=1" "$dest_dir/susfs_release.json"
+	tag="$($BB grep -o '"tag_name": *"[^"]*"' "$dest_dir/susfs_release.json" 2>/dev/null | $BB head -n 1 | $BB cut -d '"' -f 4)"
+	rm -f "$dest_dir/susfs_release.json"
+	if [ -n "$tag" ]; then
+		base_url="https://github.com/$repo/releases/download/$tag"
+		echo "[+] SuSFS LKM release: $tag"
+	else
+		base_url="https://github.com/$repo/releases/latest/download"
+		echo "[!] Could not check pre-releases, using latest stable"
+	fi
 	echo "[+] Downloading ${kmi} its size about 5MB+"
 	mkdir -p "$dest_dir" "$SUSFS_LKM" 2>/dev/null
 
