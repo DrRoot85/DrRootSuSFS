@@ -46,6 +46,8 @@ For config files, built-in scripts, UserHub and CLI commands, see the [original 
 - [ReSuSFS](https://github.com/ahmed-alnassif/ReSuSFS) by ahmed-alnassif, the project this fork is based on. Thank you!
 - [SuSFS](https://gitlab.com/simonpunk/susfs4ksu) by simonpunk
 - [susfs4ksu-for-lkm](https://github.com/inforcqb/susfs4ksu-for-lkm) by inforcqb
+- [KernelSU](https://github.com/tiann/KernelSU) by tiann
+- [FinaSU](https://github.com/LyraVoid/FinaSU) by LyraVoid
 - WebUI built on top of [bindhosts](https://github.com/bindhosts/bindhosts) by the bindhosts team
 
 ## License
