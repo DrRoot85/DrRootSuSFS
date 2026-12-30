@@ -61,8 +61,17 @@ p.m{color:var(--mute)}
 </ol>
 <p class="m">The LKM may be a pre-release. Have a way to recover from a bootloop.</p>
 
+<h2>Using FinaSU? (optional)</h2>
+<p><a href="https://github.com/LyraVoid/FinaSU">FinaSU</a> can load the SuSFS <code>.ko</code> itself:</p>
+<ol>
+<li>In FinaSU, add the <code>.ko</code> that matches your Android and kernel version.</li>
+<li>Turn on autoload for it.</li>
+<li>Reboot.</li>
+</ol>
+<p class="m">ReSuSFS uses an already loaded SuSFS LKM. If none is loaded, it loads its own as usual.</p>
+
 <h2>Credits</h2>
-<p>A fork of <a href="https://github.com/ahmed-alnassif/ReSuSFS">ReSuSFS</a> by ahmed-alnassif. The LKM comes from <a href="https://github.com/inforcqb/susfs4ksu-for-lkm">susfs4ksu-for-lkm</a> by inforcqb.</p>
+<p>A fork of <a href="https://github.com/ahmed-alnassif/ReSuSFS">ReSuSFS</a> by ahmed-alnassif. The LKM comes from <a href="https://github.com/inforcqb/susfs4ksu-for-lkm">susfs4ksu-for-lkm</a> by inforcqb. Thanks also to <a href="https://github.com/tiann/KernelSU">KernelSU</a> by tiann and <a href="https://github.com/LyraVoid/FinaSU">FinaSU</a> by LyraVoid.</p>
 </main>
 <script>
 const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
