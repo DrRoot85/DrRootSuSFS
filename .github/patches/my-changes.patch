@@ -1,5 +1,5 @@
 diff --git a/.github/workflows/release.yml b/.github/workflows/release.yml
-index b5e2e29..1ecaaf7 100644
+index b5e2e29..5fd421b 100644
 --- a/.github/workflows/release.yml
 +++ b/.github/workflows/release.yml
 @@ -13,6 +13,8 @@ on:
@@ -11,7 +11,7 @@ index b5e2e29..1ecaaf7 100644
    workflow_dispatch:
      inputs:
        force_release:
-@@ -74,6 +76,23 @@ jobs:
+@@ -74,6 +76,22 @@ jobs:
            echo "version_changed=false" >> $GITHUB_ENV
          fi
  
@@ -25,8 +25,7 @@ index b5e2e29..1ecaaf7 100644
 +        TAG="$SUSFS_TAG"
 +        echo "TAG=$TAG" >> "$GITHUB_ENV"
 +        echo "SUSFS_TAG=$SUSFS_TAG" >> "$GITHUB_ENV"
-+        if [ "$FORCE" = "true" ] || [ "$version_changed" = "true" ] || ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
-+          || ! gh release view "FinaSU-$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
++        if [ "$FORCE" = "true" ] || [ "$version_changed" = "true" ] || ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
 +          echo "publish=true" >> "$GITHUB_ENV"
 +        else
 +          echo "publish=false" >> "$GITHUB_ENV"
@@ -35,7 +34,7 @@ index b5e2e29..1ecaaf7 100644
      - name: Upload artifact
        uses: actions/upload-artifact@v7
        with:
-@@ -91,57 +110,36 @@ jobs:
+@@ -91,57 +109,36 @@ jobs:
          cd ${{ env.MODULE_NAME }}
          zip -9 -r ../${{ env.ZIP_NAME }}.zip .
          cd ..
@@ -109,7 +108,7 @@ index b5e2e29..1ecaaf7 100644
        run: |
          { echo -e "\n## [${VERSION}] - $(date +%Y-%m-%d)\n"; tail -n +2 changelog_body.md; cat CHANGELOG.md; } > CHANGELOG.tmp && mv CHANGELOG.tmp CHANGELOG.md
  
-@@ -152,22 +150,30 @@ jobs:
+@@ -152,22 +149,20 @@ jobs:
          git commit -m "docs: update CHANGELOG.md for ${VERSION}"
          git push
  
@@ -124,31 +123,26 @@ index b5e2e29..1ecaaf7 100644
 +      if: env.publish == 'true'
        uses: softprops/action-gh-release@v3
        with:
-         files: "*.zip"
+-        files: "*.zip"
 -        tag_name: "${{ env.VERSION }}"
 -        name: "ReSuSFS ${{ env.VERSION }}"
++        files: |
++          *.zip
++          finasu/*.zip
 +        tag_name: "${{ env.TAG }}"
 +        name: "ReSuSFS-${{ env.TAG }}"
          body_path: changelog_body.md
          draft: false
          prerelease: false
- 
+-
 -    - name: Force update latest release file
 -      if: ${{ inputs.force_release }}
-+    - name: Publish FinaSU release
-+      if: env.publish == 'true'
-       uses: softprops/action-gh-release@v3
-       with:
+-      uses: softprops/action-gh-release@v3
+-      with:
 -        files: "*.zip"
 -        tag_name: "${{ env.VERSION }}"
 -        name: "ReSuSFS ${{ env.VERSION }}"
-+        files: "finasu/*.zip"
-+        tag_name: "FinaSU-${{ env.TAG }}"
-+        name: "ReSuSFS-FinaSU-${{ env.TAG }}"
-         body_path: changelog_body.md
-+        draft: false
-+        prerelease: false
-+        make_latest: false
+-        body_path: changelog_body.md
 diff --git a/module/utils.sh b/module/utils.sh
 old mode 100755
 new mode 100644

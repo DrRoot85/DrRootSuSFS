@@ -86,8 +86,7 @@ jobs:
         TAG="$SUSFS_TAG"
         echo "TAG=$TAG" >> "$GITHUB_ENV"
         echo "SUSFS_TAG=$SUSFS_TAG" >> "$GITHUB_ENV"
-        if [ "$FORCE" = "true" ] || [ "$version_changed" = "true" ] || ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
-          || ! gh release view "FinaSU-$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+        if [ "$FORCE" = "true" ] || [ "$version_changed" = "true" ] || ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
           echo "publish=true" >> "$GITHUB_ENV"
         else
           echo "publish=false" >> "$GITHUB_ENV"
@@ -159,21 +158,11 @@ jobs:
       if: env.publish == 'true'
       uses: softprops/action-gh-release@v3
       with:
-        files: "*.zip"
+        files: |
+          *.zip
+          finasu/*.zip
         tag_name: "${{ env.TAG }}"
         name: "ReSuSFS-${{ env.TAG }}"
         body_path: changelog_body.md
         draft: false
         prerelease: false
-
-    - name: Publish FinaSU release
-      if: env.publish == 'true'
-      uses: softprops/action-gh-release@v3
-      with:
-        files: "finasu/*.zip"
-        tag_name: "FinaSU-${{ env.TAG }}"
-        name: "ReSuSFS-FinaSU-${{ env.TAG }}"
-        body_path: changelog_body.md
-        draft: false
-        prerelease: false
-        make_latest: false
