@@ -1,0 +1,97 @@
+diff --git a/.github/workflows/release.yml b/.github/workflows/release.yml
+index b5e2e29..bab65e3 100644
+--- a/.github/workflows/release.yml
++++ b/.github/workflows/release.yml
+@@ -92,51 +92,17 @@ jobs:
+         zip -9 -r ../${{ env.ZIP_NAME }}.zip .
+         cd ..
+ 
+-    - name: Upload to Telegram
+-      env:
+-        BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+-        CHAT_ID: ${{ secrets.CHAT_ID }}
+-        TOPIC_ID: ${{ secrets.TOPIC_ID }}
+-        COMMIT_MSG: ${{ github.event.head_commit.message }}
+-        COMMIT_URL: ${{ github.event.head_commit.url }}
+-        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+-        REPOSITORY: ${{ github.repository }}
+-        REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+-        RUN_NUMBER: ${{ github.run_number }}
+-        ZIP_NAME: ${{ env.ZIP_NAME }}
+-      run: |
+-        set -euo pipefail
+-
+-        [[ -n "$BOT_TOKEN" ]] || { echo "::error::TELEGRAM_BOT_TOKEN is not set"; exit 1; }
+-        [[ -n "$CHAT_ID" ]] || { echo "::error::TELEGRAM_CHAT_ID is not set"; exit 1; }
+-        [[ -n "$TOPIC_ID" ]] || { echo "::error::TELEGRAM_TOPIC_ID is not set"; exit 1; }
+-        [[ -f "$ZIP_NAME.zip" ]] || { echo "::error::$ZIP_NAME.zip not found"; exit 1; }
+-
+-        MSG=$(printf '%s\n' "$COMMIT_MSG" | head -1)
+-
+-        curl --fail-with-body -sS \
+-          -F "chat_id=$CHAT_ID" \
+-          -F "message_thread_id=$TOPIC_ID" \
+-          -F "document=@$ZIP_NAME.zip" \
+-          -F "caption=[*${REPOSITORY//-/\\-}*](${REPO_URL//-/\\-})
+-
+-        \`\`\`
+-        $MSG
+-        \`\`\`
+-
+-          [Commit]($COMMIT_URL) • [CI \#$RUN_NUMBER]($RUN_URL)  " \
+-          -F "parse_mode=MarkdownV2" \
+-          "https://api.telegram.org/bot$BOT_TOKEN/sendDocument"
+-
+     - name: Generate changelog
+       id: changelog
+       if: env.version_changed == 'true' || inputs.force_release
+       env:
+         GITHUB_TOKEN: ${{ github.token }}
+       run: |
++        FROM=$(git describe --tags --abbrev=0 2>/dev/null || git rev-parse HEAD~1)
+         python .github/scripts/generate_changelog.py \
+-          --from "${{ env.PREVIOUS_VERSION }}" \
+-          --to HEAD \
++          --repo-slug "$GITHUB_REPOSITORY" \
++          --from "$FROM" \
++          --to "$GITHUB_SHA" \
+           --version "${{ env.VERSION }}" \
+           --output changelog_body.md
+ 
+@@ -152,6 +118,11 @@ jobs:
+         git commit -m "docs: update CHANGELOG.md for ${VERSION}"
+         git push
+ 
++    - name: Add releases link to notes
++      if: env.version_changed == 'true' || inputs.force_release
++      run: |
++        printf '\n\n[All releases](https://github.com/%s/releases)\n' "$GITHUB_REPOSITORY" >> changelog_body.md
++
+     - name: Create new release
+       if: env.version_changed == 'true'
+       uses: softprops/action-gh-release@v3
+diff --git a/module/utils.sh b/module/utils.sh
+index 8e4c38e..712d276 100755
+--- a/module/utils.sh
++++ b/module/utils.sh
+@@ -140,8 +140,20 @@ download_susfs_guard_lkm() {
+ 		return 1
+ 	}
+ 
+-	base_url="https://github.com/inforcqb/susfs4ksu-lkm/releases/latest/download"
+ 	dest_dir="/data/local/tmp"
++
++	# Newest release, pre-releases included (/releases/latest skips them)
++	local repo="inforcqb/susfs4ksu-for-lkm" tag
++	download_file "https://api.github.com/repos/$repo/releases?per_page=1" "$dest_dir/susfs_release.json"
++	tag="$($BB grep -o '"tag_name": *"[^"]*"' "$dest_dir/susfs_release.json" 2>/dev/null | $BB head -n 1 | $BB cut -d '"' -f 4)"
++	rm -f "$dest_dir/susfs_release.json"
++	if [ -n "$tag" ]; then
++		base_url="https://github.com/$repo/releases/download/$tag"
++		echo "[+] SuSFS LKM release: $tag"
++	else
++		base_url="https://github.com/$repo/releases/latest/download"
++		echo "[!] Could not check pre-releases, using latest stable"
++	fi
+ 	echo "[+] Downloading ${kmi} its size about 5MB+"
+ 	mkdir -p "$dest_dir" "$SUSFS_LKM" 2>/dev/null
