@@ -1,5 +1,5 @@
 diff --git a/.github/workflows/release.yml b/.github/workflows/release.yml
-index b5e2e29..7eb210f 100644
+index b5e2e29..1ecaaf7 100644
 --- a/.github/workflows/release.yml
 +++ b/.github/workflows/release.yml
 @@ -13,6 +13,8 @@ on:
@@ -11,7 +11,7 @@ index b5e2e29..7eb210f 100644
    workflow_dispatch:
      inputs:
        force_release:
-@@ -74,6 +76,22 @@ jobs:
+@@ -74,6 +76,23 @@ jobs:
            echo "version_changed=false" >> $GITHUB_ENV
          fi
  
@@ -25,7 +25,8 @@ index b5e2e29..7eb210f 100644
 +        TAG="$SUSFS_TAG"
 +        echo "TAG=$TAG" >> "$GITHUB_ENV"
 +        echo "SUSFS_TAG=$SUSFS_TAG" >> "$GITHUB_ENV"
-+        if [ "$FORCE" = "true" ] || [ "$version_changed" = "true" ] || ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
++        if [ "$FORCE" = "true" ] || [ "$version_changed" = "true" ] || ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
++          || ! gh release view "FinaSU-$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
 +          echo "publish=true" >> "$GITHUB_ENV"
 +        else
 +          echo "publish=false" >> "$GITHUB_ENV"
@@ -34,11 +35,13 @@ index b5e2e29..7eb210f 100644
      - name: Upload artifact
        uses: actions/upload-artifact@v7
        with:
-@@ -91,57 +109,25 @@ jobs:
+@@ -91,57 +110,36 @@ jobs:
          cd ${{ env.MODULE_NAME }}
          zip -9 -r ../${{ env.ZIP_NAME }}.zip .
          cd ..
--
++        # Named copy with the SuSFS number; the plain name keeps update links working
++        cp "${ZIP_NAME}.zip" "${ZIP_NAME}-${SUSFS_TAG}.zip"
+ 
 -    - name: Upload to Telegram
 -      env:
 -        BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
@@ -51,8 +54,9 @@ index b5e2e29..7eb210f 100644
 -        REPO_URL: ${{ github.server_url }}/${{ github.repository }}
 -        RUN_NUMBER: ${{ github.run_number }}
 -        ZIP_NAME: ${{ env.ZIP_NAME }}
--      run: |
--        set -euo pipefail
++    - name: Zip FinaSU variant
+       run: |
+         set -euo pipefail
 -
 -        [[ -n "$BOT_TOKEN" ]] || { echo "::error::TELEGRAM_BOT_TOKEN is not set"; exit 1; }
 -        [[ -n "$CHAT_ID" ]] || { echo "::error::TELEGRAM_CHAT_ID is not set"; exit 1; }
@@ -74,8 +78,13 @@ index b5e2e29..7eb210f 100644
 -          [Commit]($COMMIT_URL) • [CI \#$RUN_NUMBER]($RUN_URL)  " \
 -          -F "parse_mode=MarkdownV2" \
 -          "https://api.telegram.org/bot$BOT_TOKEN/sendDocument"
-+        # Named copy with the SuSFS number; the plain name keeps update links working
-+        cp "${ZIP_NAME}.zip" "${ZIP_NAME}-${SUSFS_TAG}.zip"
++        cp -r "$MODULE_NAME" finasu-module
++        sed -i 's/^USE_LOADED_LKM=false$/USE_LOADED_LKM=true/' finasu-module/utils.sh
++        grep -qx 'USE_LOADED_LKM=true' finasu-module/utils.sh
++        # No updateJson: an in-app update would replace this with the normal build
++        sed -i -e 's/^name=.*/name=ReSuSFS (FinaSU)/' -e '/^updateJson=/d' finasu-module/module.prop
++        mkdir -p finasu
++        (cd finasu-module && zip -9 -r "../finasu/ReSuSFS-FinaSU-${SUSFS_TAG}.zip" .)
  
      - name: Generate changelog
        id: changelog
@@ -100,7 +109,7 @@ index b5e2e29..7eb210f 100644
        run: |
          { echo -e "\n## [${VERSION}] - $(date +%Y-%m-%d)\n"; tail -n +2 changelog_body.md; cat CHANGELOG.md; } > CHANGELOG.tmp && mv CHANGELOG.tmp CHANGELOG.md
  
-@@ -152,22 +138,18 @@ jobs:
+@@ -152,22 +150,30 @@ jobs:
          git commit -m "docs: update CHANGELOG.md for ${VERSION}"
          git push
  
@@ -123,37 +132,100 @@ index b5e2e29..7eb210f 100644
          body_path: changelog_body.md
          draft: false
          prerelease: false
--
+ 
 -    - name: Force update latest release file
 -      if: ${{ inputs.force_release }}
--      uses: softprops/action-gh-release@v3
--      with:
++    - name: Publish FinaSU release
++      if: env.publish == 'true'
+       uses: softprops/action-gh-release@v3
+       with:
 -        files: "*.zip"
 -        tag_name: "${{ env.VERSION }}"
 -        name: "ReSuSFS ${{ env.VERSION }}"
--        body_path: changelog_body.md
++        files: "finasu/*.zip"
++        tag_name: "FinaSU-${{ env.TAG }}"
++        name: "ReSuSFS-FinaSU-${{ env.TAG }}"
+         body_path: changelog_body.md
++        draft: false
++        prerelease: false
++        make_latest: false
 diff --git a/module/utils.sh b/module/utils.sh
-index 8e4c38e..712d276 100755
+old mode 100755
+new mode 100644
+index 8e4c38e..0fa71b3
 --- a/module/utils.sh
 +++ b/module/utils.sh
-@@ -140,8 +140,20 @@ download_susfs_guard_lkm() {
- 		return 1
- 	}
+@@ -122,6 +122,14 @@ get_susfs_guard_lkm() {
+  return 0
+ }
  
--	base_url="https://github.com/inforcqb/susfs4ksu-lkm/releases/latest/download"
- 	dest_dir="/data/local/tmp"
++# True when the SuSFS LKM is already in the kernel (e.g. loaded by FinaSU)
++# The release workflow sets this to true in the FinaSU build
++USE_LOADED_LKM=false
 +
-+	# Newest release, pre-releases included (/releases/latest skips them)
-+	local repo="inforcqb/susfs4ksu-for-lkm" tag
-+	download_file "https://api.github.com/repos/$repo/releases?per_page=1" "$dest_dir/susfs_release.json"
-+	tag="$($BB grep -o '"tag_name": *"[^"]*"' "$dest_dir/susfs_release.json" 2>/dev/null | $BB head -n 1 | $BB cut -d '"' -f 4)"
-+	rm -f "$dest_dir/susfs_release.json"
-+	if [ -n "$tag" ]; then
-+		base_url="https://github.com/$repo/releases/download/$tag"
-+		echo "[+] SuSFS LKM release: $tag"
-+	else
-+		base_url="https://github.com/$repo/releases/latest/download"
-+		echo "[!] Could not check pre-releases, using latest stable"
-+	fi
- 	echo "[+] Downloading ${kmi} its size about 5MB+"
- 	mkdir -p "$dest_dir" "$SUSFS_LKM" 2>/dev/null
++susfs_lkm_loaded() {
++ [ "$USE_LOADED_LKM" = true ] && [ -d /sys/module/susfs_guard_lkm ]
++}
++
+ download_susfs_guard_lkm() {
+  local BB kmi base_url dest_dir dest_file
+ 
+@@ -140,8 +148,26 @@ download_susfs_guard_lkm() {
+    return 1
+  }
+ 
+- base_url="https://github.com/inforcqb/susfs4ksu-lkm/releases/latest/download"
++ # Loaded by someone else and we have no copy of our own: leave it alone
++ if susfs_lkm_loaded && [ ! -f "$SUSFS_LKM/${kmi}" ]; then
++   echo "[+] SuSFS LKM already loaded, skipping download"
++   return 0
++ fi
++
+  dest_dir="/data/local/tmp"
++
++ # Newest release, pre-releases included (/releases/latest skips them)
++ local repo="inforcqb/susfs4ksu-for-lkm" tag
++ download_file "https://api.github.com/repos/$repo/releases?per_page=1" "$dest_dir/susfs_release.json"
++ tag="$($BB grep -o '"tag_name": *"[^"]*"' "$dest_dir/susfs_release.json" 2>/dev/null | $BB head -n 1 | $BB cut -d '"' -f 4)"
++ rm -f "$dest_dir/susfs_release.json"
++ if [ -n "$tag" ]; then
++   base_url="https://github.com/$repo/releases/download/$tag"
++   echo "[+] SuSFS LKM release: $tag"
++ else
++   base_url="https://github.com/$repo/releases/latest/download"
++   echo "[!] Could not check pre-releases, using latest stable"
++ fi
+  echo "[+] Downloading ${kmi} its size about 5MB+"
+  mkdir -p "$dest_dir" "$SUSFS_LKM" 2>/dev/null
+ 
+@@ -173,15 +199,18 @@ download_susfs_guard_lkm() {
+ }
+ 
+ load_susfs_lkm() {
+- local BB kmi lkm_file module_name insmod_bin loaded
+-
+- module_name="susfs_guard_lkm"
++ local BB kmi lkm_file insmod_bin loaded
+ 
+  if check_susfs_support; then
+    echo "[+] Built-in SuSFS support detected, skipping LKM load"
+    return 0
+  fi
+ 
++ if susfs_lkm_loaded; then
++   echo "[+] SuSFS LKM already loaded, using it"
++   return 0
++ fi
++
+  BB="$(command -v busybox)" || {
+    echo "[!] No BusyBox found!"
+    return 1
+@@ -208,7 +237,7 @@ load_susfs_lkm() {
+    return 1
+  fi
+ 
+- $BB rmmod "$module_name" 2>/dev/null
++ $BB rmmod susfs_guard_lkm 2>/dev/null
+ 
+  echo "[*] Loading ${kmi}..."
+  loaded=0

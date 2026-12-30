@@ -44,8 +44,8 @@ jobs:
         done
         git apply --3way --index "$PATCH"
 
-        # README is fully mine: keep it as it was before the merge
-        git checkout HEAD -- README.md
+        # README and CHANGELOG are mine: keep them as it was before the merge
+        git checkout HEAD -- README.md CHANGELOG.md
 
         git commit -m "chore: sync upstream and apply my patch"
         git push origin dev

@@ -86,7 +86,8 @@ jobs:
         TAG="$SUSFS_TAG"
         echo "TAG=$TAG" >> "$GITHUB_ENV"
         echo "SUSFS_TAG=$SUSFS_TAG" >> "$GITHUB_ENV"
-        if [ "$FORCE" = "true" ] || [ "$version_changed" = "true" ] || ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+        if [ "$FORCE" = "true" ] || [ "$version_changed" = "true" ] || ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1 \
+          || ! gh release view "FinaSU-$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
           echo "publish=true" >> "$GITHUB_ENV"
         else
           echo "publish=false" >> "$GITHUB_ENV"
@@ -111,6 +112,17 @@ jobs:
         cd ..
         # Named copy with the SuSFS number; the plain name keeps update links working
         cp "${ZIP_NAME}.zip" "${ZIP_NAME}-${SUSFS_TAG}.zip"
+
+    - name: Zip FinaSU variant
+      run: |
+        set -euo pipefail
+        cp -r "$MODULE_NAME" finasu-module
+        sed -i 's/^USE_LOADED_LKM=false$/USE_LOADED_LKM=true/' finasu-module/utils.sh
+        grep -qx 'USE_LOADED_LKM=true' finasu-module/utils.sh
+        # No updateJson: an in-app update would replace this with the normal build
+        sed -i -e 's/^name=.*/name=ReSuSFS (FinaSU)/' -e '/^updateJson=/d' finasu-module/module.prop
+        mkdir -p finasu
+        (cd finasu-module && zip -9 -r "../finasu/ReSuSFS-FinaSU-${SUSFS_TAG}.zip" .)
 
     - name: Generate changelog
       id: changelog
@@ -153,3 +165,15 @@ jobs:
         body_path: changelog_body.md
         draft: false
         prerelease: false
+
+    - name: Publish FinaSU release
+      if: env.publish == 'true'
+      uses: softprops/action-gh-release@v3
+      with:
+        files: "finasu/*.zip"
+        tag_name: "FinaSU-${{ env.TAG }}"
+        name: "ReSuSFS-FinaSU-${{ env.TAG }}"
+        body_path: changelog_body.md
+        draft: false
+        prerelease: false
+        make_latest: false

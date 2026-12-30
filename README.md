@@ -13,7 +13,7 @@ ReSuSFS is a KernelSU module and WebUI for managing SuSFS with config files, tog
 - Installs the SuSFS LKM from the newest [susfs4ksu-for-lkm](https://github.com/inforcqb/susfs4ksu-for-lkm/releases) release, pre-releases included
 - Releases are tagged with the SuSFS version, such as `ReSuSFS-v2.4.0-r9`
 - Syncs with the original project automatically
-- Uses a SuSFS LKM that is already loaded, for example by FinaSU
+- Has a separate FinaSU build that uses the SuSFS LKM FinaSU already loaded
 
 ## Requirements
 
@@ -32,7 +32,7 @@ ReSuSFS is a KernelSU module and WebUI for managing SuSFS with config files, tog
 ## Install
 
 1. Back up your device and your existing ReSuSFS configuration.
-2. Download the zip from [Releases](https://github.com/DrRoot85/ReSuSFS/releases).
+2. Download from [Releases](https://github.com/DrRoot85/ReSuSFS/releases): `ReSuSFS-v…` is the normal build, `ReSuSFS-FinaSU-v…` is for [FinaSU users](#finasu-users-optional).
 3. Flash it in KernelSU Manager while online.
 4. Reboot.
 
@@ -40,13 +40,13 @@ The LKM may be a pre-release, so have a way to recover from a bootloop.
 
 ## FinaSU users (optional)
 
-FinaSU can load the SuSFS `.ko` itself. You can use this instead of the copy ReSuSFS downloads:
+FinaSU can load the SuSFS `.ko` itself. To use it, install the `ReSuSFS-FinaSU` build:
 
 1. In FinaSU, add the SuSFS `.ko` that matches your Android and kernel version.
 2. Turn on autoload for it.
 3. Reboot.
 
-If `susfs_guard_lkm` is already loaded, ReSuSFS uses it and leaves it in place. If not, ReSuSFS loads its own copy as usual, downloading the newest release when it has none. You don't need to change anything in ReSuSFS.
+If `susfs_guard_lkm` is already loaded, the FinaSU build uses it and leaves it in place. If not, it loads its own copy, downloading the newest release when it has none. The normal build always loads its own.
 
 ## Documentation
 

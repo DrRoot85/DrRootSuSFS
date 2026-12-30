@@ -1,3 +1,12 @@
+## [DrRoot85 fork] - 2026-12-30
+
+- Fork of ReSuSFS by ahmed-alnassif
+- SuSFS LKM now comes from the newest susfs4ksu-for-lkm release, pre-releases included
+- Two builds: ReSuSFS, and ReSuSFS-FinaSU, which uses a SuSFS LKM already loaded by FinaSU
+- Releases are named after the SuSFS version
+- Daily sync with the original project
+- Removed the Telegram upload
+
 
 ## [v26.10.23] - 2026-10-23
 

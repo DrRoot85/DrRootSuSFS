@@ -123,8 +123,11 @@ get_susfs_guard_lkm() {
 }
 
 # True when the SuSFS LKM is already in the kernel (e.g. loaded by FinaSU)
+# The release workflow sets this to true in the FinaSU build
+USE_LOADED_LKM=false
+
 susfs_lkm_loaded() {
-	[ -d /sys/module/susfs_guard_lkm ]
+	[ "$USE_LOADED_LKM" = true ] && [ -d /sys/module/susfs_guard_lkm ]
 }
 
 download_susfs_guard_lkm() {
@@ -233,6 +236,8 @@ load_susfs_lkm() {
 		echo "[!] LKM not found: $lkm_file"
 		return 1
 	fi
+
+	$BB rmmod susfs_guard_lkm 2>/dev/null
 
 	echo "[*] Loading ${kmi}..."
 	loaded=0
