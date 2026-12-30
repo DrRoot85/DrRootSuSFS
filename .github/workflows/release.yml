@@ -24,7 +24,7 @@ on:
         default: false
 
 env:
-  MODULE_NAME: 'ReSuSFS'
+  MODULE_NAME: 'DrRootSuSFS'
 
 jobs:
   release:
