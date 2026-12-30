@@ -1,3 +1,6 @@
+> This is a fork of [ReSuSFS](https://github.com/ahmed-alnassif/ReSuSFS) by ahmed-alnassif. All credit for the original module goes to the author.
+> This fork installs the SuSFS LKM from the newest [susfs4ksu-for-lkm](https://github.com/inforcqb/susfs4ksu-for-lkm/releases) release, pre-releases included.
+
 # ReSuSFS
 
 <p align="center">
