@@ -7,25 +7,36 @@
 <meta name="claude:search" content="Download page for DrRoot85's fork of ReSuSFS, a SuSFS module for KernelSU. It lists supported GKI kernels and install steps.">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#eef2f6;--ink:#14213d;--mute:#4f5d75;--line:#c3cedb;--act:#1746a2;--on:#fff;box-sizing:border-box;color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101a2e;--ink:#e8eefb;--mute:#a4b3cc;--line:#2d3b59;--act:#8fb4ff;--on:#0c1730;color-scheme:dark}}
-:root[data-theme=dark]{--bg:#101a2e;--ink:#e8eefb;--mute:#a4b3cc;--line:#2d3b59;--act:#8fb4ff;--on:#0c1730;color-scheme:dark}
+:root{--bg:#07130c;--ink:#eafff1;--mute:#9dbfa9;--line:#1f4a31;--act:#5dffa0;--on:#04140a;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif}
-main{max-width:44rem;margin:auto;padding:3rem 1.25rem}
-h1{font:700 clamp(3rem,14vw,6rem)/1 "Chakra Petch",system-ui,sans-serif;margin:0 0 1rem}
-h2{font:700 1.5rem "Chakra Petch",system-ui,sans-serif;margin:3rem 0 .5rem}
+html{scroll-behavior:smooth}
+body{margin:0;background:radial-gradient(ellipse at 50% 0,#123a24,var(--bg) 60rem) var(--bg);color:var(--ink);font:17px/1.6 "IBM Plex Sans",system-ui,sans-serif;overflow-x:hidden}
+main{max-width:52rem;margin:auto;padding:2rem 1.25rem;position:relative}
+.hero{width:100%;display:block;border-radius:18px;border:1px solid var(--line);box-shadow:0 0 60px #5dffa033;transition:transform .2s}
+h1{display:flex;align-items:center;gap:.8rem;font:700 clamp(2.6rem,11vw,5rem)/1.1 "Chakra Petch",system-ui,sans-serif;margin:2rem 0 .5rem}
+h1 img{width:1.1em;border-radius:22%;animation:float 4s ease-in-out infinite}
+h2{font:700 1.5rem "Chakra Petch",system-ui,sans-serif;margin:3.5rem 0 .8rem;color:var(--act)}
 a{color:var(--act)}
-.get{display:inline-block;background:var(--act);color:var(--on);padding:.8rem 1.4rem;font-weight:600;text-decoration:none;margin-right:1rem}
+.get{display:inline-block;background:var(--act);color:var(--on);padding:.85rem 1.6rem;border-radius:999px;font-weight:600;text-decoration:none;margin-right:1rem;animation:glow 2.4s ease-in-out infinite;transition:transform .2s}
+.get:hover{transform:translateY(-3px) scale(1.03)}
 a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
 table{width:100%;border-collapse:collapse}
-td,th{text-align:left;padding:.45rem 0;border-bottom:1px solid var(--line)}
+td,th{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--line)}
+tr{transition:background .25s}tr:hover{background:#5dffa01a}
+li{margin:.4rem 0}li::marker{color:var(--act);font-weight:700}
 p.m{color:var(--mute)}
+.fly{position:fixed;width:5px;height:5px;border-radius:50%;background:var(--act);box-shadow:0 0 12px 3px #5dffa099;pointer-events:none;animation:fly linear infinite;opacity:0}
+.rise{opacity:0;transform:translateY(28px);transition:.7s ease}.rise.in{opacity:1;transform:none}
+@keyframes float{50%{transform:translateY(-8px)}}
+@keyframes glow{50%{box-shadow:0 0 28px #5dffa0aa}}
+@keyframes fly{20%,70%{opacity:.8}100%{transform:translate(8vw,-45vh)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rise{opacity:1;transform:none}.fly{display:none}}
 </style>
 </head>
 <body>
 <main>
-<h1>ReSuSFS</h1>
+<img class="hero" src="banner.png" alt="ReSuSFS banner: root hiding made simple">
+<h1><img src="logo.png" alt="">ReSuSFS</h1>
 <p>SuSFS for KernelSU, with built-in and LKM support. This fork installs the newest SuSFS LKM, pre-releases included.</p>
 <p><a class="get" href="https://github.com/DrRoot85/ReSuSFS/releases">Get the latest release</a> <a href="https://github.com/DrRoot85/ReSuSFS">Source code</a></p>
 
@@ -53,5 +64,16 @@ p.m{color:var(--mute)}
 <h2>Credits</h2>
 <p>A fork of <a href="https://github.com/ahmed-alnassif/ReSuSFS">ReSuSFS</a> by ahmed-alnassif. The LKM comes from <a href="https://github.com/inforcqb/susfs4ksu-for-lkm">susfs4ksu-for-lkm</a> by inforcqb.</p>
 </main>
+<script>
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+if(!still&&'IntersectionObserver'in window){
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}));
+  document.querySelectorAll('h2,table,ol,h2+p').forEach(el=>{el.classList.add('rise');io.observe(el)});
+  for(let i=0;i<18;i++){const f=document.createElement('i');f.className='fly';f.style.cssText=`left:${Math.random()*100}%;top:${30+Math.random()*70}%;animation-duration:${6+Math.random()*8}s;animation-delay:${Math.random()*8}s`;document.body.append(f)}
+  const h=document.querySelector('.hero');
+  h.onpointermove=e=>{const r=h.getBoundingClientRect();h.style.transform=`perspective(900px) rotateY(${((e.clientX-r.left)/r.width-.5)*5}deg) rotateX(${(.5-(e.clientY-r.top)/r.height)*5}deg)`};
+  h.onpointerleave=()=>h.style.transform='';
+}
+</script>
 </body>
 </html>
