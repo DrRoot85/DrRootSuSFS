@@ -1,3 +1,23 @@
+# Changelog
+
+## [SuSFS LKM v2.4.0-r9] - 2026-12-30
+
+### 🚀 Upstream
+
+- Updated the integrated SuSFS LKM to [v2.4.0-r9](https://github.com/inforcqb/susfs4ksu-for-lkm/releases/tag/v2.4.0-r9).
+- Updated the upstream version used by both DrRootSuSFS and DrRootSuSFS-FinaSU builds.
+
+## [v26.10.23] - 2026-12-30
+
+
+### 📦 Other
+
+- Update Change Log (@DrRoot85)
+- Update Release (@DrRoot85)
+- Update page landnig (@DrRoot85)
+- Remove code block formatting from release.yml (@DrRoot85)
+- Remove unnecessary prerelease field from release.yml (@DrRoot85)
+
 ## [DrRootSuSFS] - 2026-12-30
 
 ### 🚀 Upstream
