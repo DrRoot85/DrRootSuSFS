@@ -13,6 +13,8 @@ on:
       - 'module/**'
       - 'webui/**'
       - 'update.json'
+  schedule:
+    - cron: '0 4 * * *'
   workflow_dispatch:
     inputs:
       force_release:
@@ -74,6 +76,22 @@ jobs:
           echo "version_changed=false" >> $GITHUB_ENV
         fi
 
+    - name: Set release tag from SuSFS version
+      env:
+        GH_TOKEN: ${{ github.token }}
+        FORCE: ${{ inputs.force_release }}
+      run: |
+        set -euo pipefail
+        SUSFS_TAG=$(gh api "repos/inforcqb/susfs4ksu-for-lkm/releases?per_page=1" --jq '.[0].tag_name')
+        TAG="${VERSION}-${SUSFS_TAG##*-}"
+        echo "TAG=$TAG" >> "$GITHUB_ENV"
+        echo "SUSFS_TAG=$SUSFS_TAG" >> "$GITHUB_ENV"
+        if [ "$FORCE" = "true" ] || ! gh release view "$TAG" -R "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+          echo "publish=true" >> "$GITHUB_ENV"
+        else
+          echo "publish=false" >> "$GITHUB_ENV"
+        fi
+
     - name: Upload artifact
       uses: actions/upload-artifact@v7
       with:
@@ -94,7 +112,7 @@ jobs:
 
     - name: Generate changelog
       id: changelog
-      if: env.version_changed == 'true' || inputs.force_release
+      if: env.publish == 'true'
       env:
         GITHUB_TOKEN: ${{ github.token }}
       run: |
@@ -107,7 +125,7 @@ jobs:
           --output changelog_body.md
 
     - name: Update CHANGELOG.md
-      if: env.version_changed == 'true'
+      if: env.version_changed == 'true' && env.publish == 'true'
       run: |
         { echo -e "\n## [${VERSION}] - $(date +%Y-%m-%d)\n"; tail -n +2 changelog_body.md; cat CHANGELOG.md; } > CHANGELOG.tmp && mv CHANGELOG.tmp CHANGELOG.md
 
@@ -119,26 +137,17 @@ jobs:
         git push
 
     - name: Add releases link to notes
-      if: env.version_changed == 'true' || inputs.force_release
+      if: env.publish == 'true'
       run: |
-        printf '\n\n[All releases](https://github.com/%s/releases)\n' "$GITHUB_REPOSITORY" >> changelog_body.md
+        printf '\n\nSuSFS LKM: %s\n\n[All releases](https://github.com/%s/releases)\n' "$SUSFS_TAG" "$GITHUB_REPOSITORY" >> changelog_body.md
 
-    - name: Create new release
-      if: env.version_changed == 'true'
+    - name: Publish release
+      if: env.publish == 'true'
       uses: softprops/action-gh-release@v3
       with:
         files: "*.zip"
-        tag_name: "${{ env.VERSION }}"
-        name: "ReSuSFS ${{ env.VERSION }}"
+        tag_name: "${{ env.TAG }}"
+        name: "ReSuSFS ${{ env.TAG }}"
         body_path: changelog_body.md
         draft: false
         prerelease: false
-
-    - name: Force update latest release file
-      if: ${{ inputs.force_release }}
-      uses: softprops/action-gh-release@v3
-      with:
-        files: "*.zip"
-        tag_name: "${{ env.VERSION }}"
-        name: "ReSuSFS ${{ env.VERSION }}"
-        body_path: changelog_body.md
