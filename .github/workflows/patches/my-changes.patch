@@ -1,5 +1,5 @@
 diff --git a/.github/workflows/release.yml b/.github/workflows/release.yml
-index b5e2e29..cc1d145 100644
+index b5e2e29..7eb210f 100644
 --- a/.github/workflows/release.yml
 +++ b/.github/workflows/release.yml
 @@ -13,6 +13,8 @@ on:
@@ -109,7 +109,7 @@ index b5e2e29..cc1d145 100644
 +    - name: Add releases link to notes
 +      if: env.publish == 'true'
 +      run: |
-+        printf '\n\nSuSFS LKM: %s\n\n[All releases](https://github.com/%s/releases)\n' "$SUSFS_TAG" "$GITHUB_REPOSITORY" >> changelog_body.md
++        printf '\n\nFork of [ReSuSFS](https://github.com/ahmed-alnassif/ReSuSFS) by ahmed-alnassif.\n\nSuSFS LKM: %s\n\n[All releases](https://github.com/%s/releases)\n' "$SUSFS_TAG" "$GITHUB_REPOSITORY" >> changelog_body.md
 +
 +    - name: Publish release
 +      if: env.publish == 'true'
@@ -132,6 +132,17 @@ index b5e2e29..cc1d145 100644
 -        tag_name: "${{ env.VERSION }}"
 -        name: "ReSuSFS ${{ env.VERSION }}"
 -        body_path: changelog_body.md
+diff --git a/README.md b/README.md
+index 472c063..5d73749 100644
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,6 @@
++> This is a fork of [ReSuSFS](https://github.com/ahmed-alnassif/ReSuSFS) by ahmed-alnassif. All credit for the original module goes to the author.
++> This fork installs the SuSFS LKM from the newest [susfs4ksu-for-lkm](https://github.com/inforcqb/susfs4ksu-for-lkm/releases) release, pre-releases included.
++
+ # ReSuSFS
+ 
+ <p align="center">
 diff --git a/module/utils.sh b/module/utils.sh
 index 8e4c38e..712d276 100755
 --- a/module/utils.sh
