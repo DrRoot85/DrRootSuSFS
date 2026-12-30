@@ -116,6 +116,11 @@ jobs:
         git commit -m "docs: update CHANGELOG.md for ${VERSION}"
         git push
 
+    - name: Add releases link to notes
+      if: env.version_changed == 'true' || inputs.force_release
+      run: |
+        printf '\n\n[All releases](https://github.com/%s/releases)\n' "$GITHUB_REPOSITORY" >> changelog_body.md
+
     - name: Create new release
       if: env.version_changed == 'true'
       uses: softprops/action-gh-release@v3
