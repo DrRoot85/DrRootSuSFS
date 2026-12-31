@@ -1,7 +1,7 @@
 #!/bin/sh
 
 DEST_BIN_DIR=/data/adb/ksu/bin
-PERSISTENT_DIR=/data/adb/ReSuSFS
+PERSISTENT_DIR=/data/adb/DrRootSuSFS
 
 . "$MODPATH/utils.sh"
 
@@ -101,12 +101,12 @@ rm -rf "$CONFIG_DIR"
 download_susfs_guard_lkm
 update_susfs || exit 1
 
-chmod 755 "$MODPATH/ReSuSFS.sh"
+chmod 755 "$MODPATH/DrRootSuSFS.sh"
 chmod 644 "$MODPATH/post-fs-data.sh" "$MODPATH/service.sh" "$MODPATH/uninstall.sh" 2>/dev/null
 
 if [ -d "$DEST_BIN_DIR" ]; then
 	ui_print "[+] creating symlink in $DEST_BIN_DIR"
-	ln -sf "/data/adb/modules/ReSuSFS/ReSuSFS.sh" "$DEST_BIN_DIR/ReSuSFS"
+	ln -sf "/data/adb/modules/DrRootSuSFS/DrRootSuSFS.sh" "$DEST_BIN_DIR/DrRootSuSFS"
 fi
 
 if [ ! -d "$PERSISTENT_DIR/.webui_config" ] || [ ! -f "$PERSISTENT_DIR/.webui_config/custom.css" ]; then

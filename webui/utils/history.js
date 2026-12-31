@@ -8,12 +8,12 @@ function ensureBaseHistoryState() {
     initialized = true;
 
     const state = window.history.state;
-    if (!state || !state.__ReSuSFSUiHistory) {
-        window.history.replaceState({ __ReSuSFSUiHistory: true, depth: 0 }, "");
+    if (!state || !state.__DrRootSuSFSHistory) {
+        window.history.replaceState({ __DrRootSuSFSHistory: true, depth: 0 }, "");
     }
 
     window.addEventListener("popstate", (event) => {
-        const nextDepth = event.state?.__ReSuSFSUiHistory ? event.state.depth : 0;
+        const nextDepth = event.state?.__DrRootSuSFSHistory ? event.state.depth : 0;
         applyHistoryDepth(nextDepth);
     });
 }
@@ -50,9 +50,9 @@ function replaceTopLayer(nextLayer) {
     nextLayer.onActivate?.();
 
     if (previousLayer) {
-        window.history.replaceState({ __ReSuSFSUiHistory: true, depth: 1 }, "");
+        window.history.replaceState({ __DrRootSuSFSHistory: true, depth: 1 }, "");
     } else {
-        window.history.pushState({ __ReSuSFSUiHistory: true, depth: 1 }, "");
+        window.history.pushState({ __DrRootSuSFSHistory: true, depth: 1 }, "");
     }
 }
 
@@ -175,7 +175,7 @@ export function keepLayerOpen(panel) {
     });
     managedLayers.push(layer);
     panel.__historyLayer = layer;
-    window.history.pushState({ __ReSuSFSUiHistory: true, depth: managedLayers.length }, "");
+    window.history.pushState({ __DrRootSuSFSHistory: true, depth: managedLayers.length }, "");
 }
 
 export function registerManagedSlideMenu(panel, overrides = {}) {

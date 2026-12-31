@@ -1,8 +1,8 @@
-ReSuSFS_apply-mount-hiding.sh
-ReSuSFS_apply-props.sh
-ReSuSFS_apply-ksu-settings.sh
-ReSuSFS_apply-settings.sh
-ReSuSFS_apply-sus-maps.sh
-ReSuSFS_apply-sus-paths-loop.sh
-ReSuSFS_apply-sus-paths.sh
-ReSuSFS_cleanup-markers.sh
+DrRootSuSFS_apply-mount-hiding.sh
+DrRootSuSFS_apply-props.sh
+DrRootSuSFS_apply-ksu-settings.sh
+DrRootSuSFS_apply-settings.sh
+DrRootSuSFS_apply-sus-maps.sh
+DrRootSuSFS_apply-sus-paths-loop.sh
+DrRootSuSFS_apply-sus-paths.sh
+DrRootSuSFS_cleanup-markers.sh

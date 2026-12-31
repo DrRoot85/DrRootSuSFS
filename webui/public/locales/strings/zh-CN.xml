@@ -101,7 +101,7 @@
     <string name="credits_bindhosts">WebUI 建立在绑定主机</string>
     <!-- About -->
     <string name="about_title">关于</string>
-    <string name="about_open">关于 ReSuSFS</string>
+    <string name="about_open">关于 DrRootSuSFS</string>
     <string name="about_author">作者</string>
     <string name="about_license">许可协议</string>
     <string name="about_repo">存储库</string>

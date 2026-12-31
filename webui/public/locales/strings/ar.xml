@@ -122,15 +122,15 @@
     <string name="more_support_view_webui_log">عرض سجل WebUI</string>
     <!-- Donate -->
     <string name="donate_title">تبرع</string>
-    <string name="donate_link_label">ادعم تطوير ReSuSFS بتبرع بسيط</string>
-    <string name="donate_home_hint">هل تستمتع بـ ReSuSFS؟ ادعم التطوير أدناه ❤️</string>
+    <string name="donate_link_label">ادعم تطوير DrRootSuSFS بتبرع بسيط</string>
+    <string name="donate_home_hint">هل تستمتع بـ DrRootSuSFS؟ ادعم التطوير أدناه ❤️</string>
     <!-- Credits -->
     <string name="credits_title">شكر وتقدير</string>
     <string name="credits_susfs">SuSFS بواسطة simonpunk</string>
     <string name="credits_bindhosts">WebUI مبني على bindhosts</string>
     <!-- About -->
     <string name="about_title">حول</string>
-    <string name="about_open">حول ReSuSFS</string>
+    <string name="about_open">حول DrRootSuSFS</string>
     <string name="about_author">المؤلف</string>
     <string name="about_license">الترخيص</string>
     <string name="about_repo">المستودع</string>

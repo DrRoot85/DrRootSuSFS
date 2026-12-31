@@ -97,13 +97,13 @@
     <string name="more_support_view_webui_log">WebUI-Log anzeigen</string>
     <!-- Donate -->
     <string name="donate_title">Spenden</string>
-    <string name="donate_link_label">Unterstütze ReSuSFS Entwicklung durch eine einfache Spende</string>
-    <string name="donate_home_hint">Gefällt dir ReSuSFS? Unterstütze die Entwicklung unterhalb ❤️</string>
+    <string name="donate_link_label">Unterstütze DrRootSuSFS Entwicklung durch eine einfache Spende</string>
+    <string name="donate_home_hint">Gefällt dir DrRootSuSFS? Unterstütze die Entwicklung unterhalb ❤️</string>
     <string name="credits_susfs">SuSFS von simonpunk</string>
     <string name="credits_bindhosts">WebUI auf Bindhosts erstellt</string>
     <!-- About -->
     <string name="about_title">Über</string>
-    <string name="about_open">Über ReSuSFS</string>
+    <string name="about_open">Über DrRootSuSFS</string>
     <string name="about_author">Autor</string>
     <string name="about_license">Lizenz</string>
     <!-- Footer -->

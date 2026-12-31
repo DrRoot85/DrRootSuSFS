@@ -81,9 +81,9 @@ index b5e2e29..5fd421b 100644
 +        sed -i 's/^USE_LOADED_LKM=false$/USE_LOADED_LKM=true/' finasu-module/utils.sh
 +        grep -qx 'USE_LOADED_LKM=true' finasu-module/utils.sh
 +        # No updateJson: an in-app update would replace this with the normal build
-+        sed -i -e 's/^name=.*/name=ReSuSFS (FinaSU)/' -e '/^updateJson=/d' finasu-module/module.prop
++        sed -i -e 's/^name=.*/name=DrRoot85/DrRootSuSFS (FinaSU)/' -e '/^updateJson=/d' finasu-module/module.prop
 +        mkdir -p finasu
-+        (cd finasu-module && zip -9 -r "../finasu/ReSuSFS-FinaSU-${SUSFS_TAG}.zip" .)
++        (cd finasu-module && zip -9 -r "../finasu/DrRoot85/DrRootSuSFS-FinaSU-${SUSFS_TAG}.zip" .)
  
      - name: Generate changelog
        id: changelog
@@ -125,12 +125,12 @@ index b5e2e29..5fd421b 100644
        with:
 -        files: "*.zip"
 -        tag_name: "${{ env.VERSION }}"
--        name: "ReSuSFS ${{ env.VERSION }}"
+-        name: "DrRoot85/DrRootSuSFS ${{ env.VERSION }}"
 +        files: |
 +          *.zip
 +          finasu/*.zip
 +        tag_name: "${{ env.TAG }}"
-+        name: "ReSuSFS-${{ env.TAG }}"
++        name: "DrRoot85/DrRootSuSFS-${{ env.TAG }}"
          body_path: changelog_body.md
          draft: false
          prerelease: false
@@ -141,7 +141,7 @@ index b5e2e29..5fd421b 100644
 -      with:
 -        files: "*.zip"
 -        tag_name: "${{ env.VERSION }}"
--        name: "ReSuSFS ${{ env.VERSION }}"
+-        name: "DrRoot85/DrRootSuSFS ${{ env.VERSION }}"
 -        body_path: changelog_body.md
 diff --git a/module/utils.sh b/module/utils.sh
 old mode 100755

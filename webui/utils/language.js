@@ -76,7 +76,7 @@ async function detectUserLanguage() {
         languageNames = availableData;
 
         // Fetch preferred language
-        const prefered_language_code = localStorage.getItem('ReSuSFSLanguage');
+        const prefered_language_code = localStorage.getItem('DrRootSuSFSLanguage');
 
         // Check if preferred language is valid
         if (prefered_language_code !== 'default' && availableLanguages.includes(prefered_language_code)) {
@@ -86,7 +86,7 @@ async function detectUserLanguage() {
         } else if (availableLanguages.includes(langCode)) {
             return langCode;
         } else {
-            localStorage.removeItem('ReSuSFSLanguage');
+            localStorage.removeItem('DrRootSuSFSLanguage');
             return 'en';
         }
     } catch (error) {
@@ -159,7 +159,7 @@ export function applyTranslations() {
  * @returns {void}
  */
 function setLanguage(language) {
-    localStorage.setItem('ReSuSFSLanguage', language);
+    localStorage.setItem('DrRootSuSFSLanguage', language);
     window.location.reload();
 }
 
@@ -182,7 +182,7 @@ async function generateLanguageMenu() {
 
         const radio = label.querySelector('md-radio');
 
-        const currentLang = localStorage.getItem('ReSuSFSLanguage') || 'default';
+        const currentLang = localStorage.getItem('DrRootSuSFSLanguage') || 'default';
         if (currentLang === lang) {
             radio.checked = true;
         }

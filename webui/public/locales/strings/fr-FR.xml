@@ -93,15 +93,15 @@
     <string name="more_support_view_webui_log">Voir le journal WebUI</string>
     <!-- Donate -->
     <string name="donate_title">Faire un don</string>
-    <string name="donate_link_label">Soutenez le développement de ReSuSFS par un simple don</string>
-    <string name="donate_home_hint">Vous aimez ReSuSFS ? Soutenir le développement en dessous de ❤️</string>
+    <string name="donate_link_label">Soutenez le développement de DrRootSuSFS par un simple don</string>
+    <string name="donate_home_hint">Vous aimez DrRootSuSFS ? Soutenir le développement en dessous de ❤️</string>
     <!-- Credits -->
     <string name="credits_title">Crédits</string>
     <string name="credits_susfs">SuSFS par simonpunk</string>
     <string name="credits_bindhosts">WebUI construit sur des hôtes liés</string>
     <!-- About -->
     <string name="about_title">À propos de</string>
-    <string name="about_open">À propos de ReSuSFS</string>
+    <string name="about_open">À propos de DrRootSuSFS</string>
     <string name="about_author">Auteur</string>
     <string name="about_license">Licence</string>
     <!-- Footer -->

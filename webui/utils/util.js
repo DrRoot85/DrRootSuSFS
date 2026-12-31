@@ -5,7 +5,7 @@ import { getString } from './language.js';
 export let developerOption = false;
 export function setDeveloperOption(value) { developerOption = value; }
 
-// The 8 optional config files ReSuSFS.sh actually reads, and the
+// The 8 optional config files DrRootSuSFS.sh actually reads, and the
 // --apply-* flag / two-phase stage each one maps to.
 export const filePaths = {
     sus_paths: 'sus_paths.txt',
@@ -29,8 +29,8 @@ export const applyFlags = {
     cmdline_bootconfig: '--apply-cmdline-bootconfig',
 };
 
-export const basePath = "/data/adb/ReSuSFS";
-export const moduleDirectory = "/data/adb/modules/ReSuSFS";
+export const basePath = "/data/adb/DrRootSuSFS";
+export const moduleDirectory = "/data/adb/modules/DrRootSuSFS";
 
 /**
  * Fetch a file and return its content as text, with a fallback to `exec cat`.
@@ -63,7 +63,7 @@ export function linkRedirect(link) {
     toast("Redirecting to " + link);
 
     setTimeout(() => {
-        if (typeof $ReSuSFS !== 'undefined' && Object.keys($ReSuSFS).length > 0) {
+        if (typeof $DrRootSuSFS !== 'undefined' && Object.keys($DrRootSuSFS).length > 0) {
             const webui = new WebUI();
             const intent = new Intent(Intent.ACTION_VIEW);
             intent.setData(link);
@@ -114,13 +114,13 @@ export function showPrompt(message, isSuccess = true, duration = 2000, callbackN
 let actionRunning = false, isTerminalOpen = false;
 
 /**
- * Run ReSuSFS.sh with one or more args, streaming output into the shared
+ * Run DrRootSuSFS.sh with one or more args, streaming output into the shared
  * fake terminal (#action-terminal). Reused by the home page FABs and every
  * "Apply" button on the SuSFS config page.
- * @param {...string} args arguments to pass to ReSuSFS.sh
+ * @param {...string} args arguments to pass to DrRootSuSFS.sh
  * @returns {void}
  */
-export function runReSuSFS(...args) {
+export function runDrRootSuSFS(...args) {
     const terminal = document.getElementById('action-terminal');
     const terminalContent = document.getElementById('action-terminal-content');
     const backButton = document.querySelector('.back-button');
@@ -138,7 +138,7 @@ export function runReSuSFS(...args) {
         actionRunning = true;
         terminalContent.innerHTML = '';
         rebootTerminalBtn.classList.remove('show');
-        const output = spawn("sh", [`${moduleDirectory}/ReSuSFS.sh`, ...args]);
+        const output = spawn("sh", [`${moduleDirectory}/DrRootSuSFS.sh`, ...args]);
         output.stdout.on('data', (data) => appendOutput(data));
         output.stderr.on('data', (data) => appendOutput(data));
         output.on('exit', () => {
@@ -199,7 +199,7 @@ const TAG_CLASS_MAP = {
 
 /**
  * Color a terminal output line by its leading [symbol] tag, following
- * the convention used throughout ReSuSFS.sh and every user script.
+ * the convention used throughout DrRootSuSFS.sh and every user script.
  * Lines without a recognized tag render as plain escaped text.
  * @param {string} line
  * @returns {string} safe HTML
@@ -226,10 +226,10 @@ export function reboot() {
  * @returns {void}
  */
 export async function checkMMRL() {
-    if (typeof $ReSuSFS !== 'undefined' && Object.keys($ReSuSFS).length > 0) {
+    if (typeof $DrRootSuSFS !== 'undefined' && Object.keys($DrRootSuSFS).length > 0) {
         // Set status bars theme based on device theme
         try {
-            $ReSuSFS.setLightStatusBars(!window.matchMedia('(prefers-color-scheme: dark)').matches)
+            $DrRootSuSFS.setLightStatusBars(!window.matchMedia('(prefers-color-scheme: dark)').matches)
         } catch (error) {
             console.log("Error setting status bars theme:", error)
         }
@@ -509,7 +509,7 @@ export function updateUIVisibility(terminalId = null, isOpen = false) {
         // Restore title
         if (config.title) {
             if (config.title === 'footer_home') {
-                titleControl.textContent = 'ReSuSFS ';
+                titleControl.textContent = 'DrRootSuSFS ';
             } else {
                 titleControl.textContent = getString(config.title);
             }

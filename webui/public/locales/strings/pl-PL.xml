@@ -93,19 +93,19 @@
     <string name="backup_restore_telegram_hint">Szukasz współdzielonych konfiguracji? Dołącz do grupy Telegram</string>
     <string name="more_support_issue">Zgłoś problem</string>
     <string name="more_support_view_webui_log">Zobacz dziennik WebUI</string>
-    <string name="donate_link_label">Wesprzyj rozwój ReSuSFS prostym darowizną</string>
-    <string name="donate_home_hint">Podoba Ci się ReSuSFS? Wesprzyj rozwój poniżej ❤️</string>
+    <string name="donate_link_label">Wesprzyj rozwój DrRootSuSFS prostym darowizną</string>
+    <string name="donate_home_hint">Podoba Ci się DrRootSuSFS? Wesprzyj rozwój poniżej ❤️</string>
     <!-- Credits -->
     <string name="credits_title">Kredyty</string>
     <string name="credits_susfs">SuSFS przez simonpunk</string>
     <string name="credits_bindhosts">WebUI zbudowane na hostach bindhostów</string>
-    <string name="about_open">O ReSuSFS</string>
+    <string name="about_open">O DrRootSuSFS</string>
     <string name="about_author">Autor</string>
     <string name="about_license">Licencja</string>
     <string name="about_repo">Repozytorium</string>
     <!-- Footer -->
     <string name="footer_home">Strona główna</string>
-    <string name="footer_susfs">O ReSuSFS</string>
+    <string name="footer_susfs">O DrRootSuSFS</string>
     <string name="footer_userhub">Użytkownik Hub</string>
     <string name="footer_more">Więcej</string>
     <!-- Backup and Restore -->

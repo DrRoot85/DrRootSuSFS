@@ -107,13 +107,13 @@
     <string name="more_support_issue">Laporkan masalah</string>
     <string name="more_support_view_webui_log">Lihat Log WebUI</string>
     <string name="donate_title">Sumbangan</string>
-    <string name="donate_link_label">Dukung pengembangan ReSuSFS dengan memberikan sumbangan sederhana</string>
-    <string name="donate_home_hint">Menikmati ReSuSFS? Dukung pengembangan aplikasi ini di bawah ini ❤️</string>
+    <string name="donate_link_label">Dukung pengembangan DrRootSuSFS dengan memberikan sumbangan sederhana</string>
+    <string name="donate_home_hint">Menikmati DrRootSuSFS? Dukung pengembangan aplikasi ini di bawah ini ❤️</string>
     <string name="credits_title">Kredit</string>
     <string name="credits_susfs">SuSFS oleh simonpunk</string>
     <string name="credits_bindhosts">WebUI yang dibangun di atas bindhosts</string>
     <string name="about_title">Tentang</string>
-    <string name="about_open">Tentang ReSuSFS</string>
+    <string name="about_open">Tentang DrRootSuSFS</string>
     <string name="about_author">Pembuat</string>
     <string name="about_license">Lisensi</string>
     <string name="about_repo">Repositori</string>

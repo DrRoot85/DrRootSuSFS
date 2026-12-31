@@ -95,13 +95,13 @@
     <string name="more_support_view_webui_log">WebUI ログを表示</string>
     <!-- Donate -->
     <string name="donate_title">寄付</string>
-    <string name="donate_link_label">簡単な寄付でReSuSFS開発を支援する</string>
-    <string name="donate_home_hint">ReSuSFSを楽しんでいますか？ ❤️ 以下の開発をサポートします。</string>
+    <string name="donate_link_label">簡単な寄付でDrRootSuSFS開発を支援する</string>
+    <string name="donate_home_hint">DrRootSuSFSを楽しんでいますか？ ❤️ 以下の開発をサポートします。</string>
     <!-- Credits -->
     <string name="credits_title">クレジット</string>
     <string name="credits_susfs">SimonpunkによるSuSFS</string>
     <string name="credits_bindhosts">bindhosts上にビルドされたWebUI。</string>
-    <string name="about_open">ReSuSFSについて</string>
+    <string name="about_open">DrRootSuSFSについて</string>
     <string name="about_author">作成者</string>
     <string name="about_license">ライセンス</string>
     <string name="about_repo">リポジトリ</string>

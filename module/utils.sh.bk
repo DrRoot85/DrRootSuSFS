@@ -1,7 +1,7 @@
 #!/bin/sh
 PATH=/data/adb/ksu/bin:/data/data/com.termux/files/usr/bin:$PATH
-MODDIR="/data/adb/modules/ReSuSFS"
-export SUSFS_LKM="/data/adb/ReSuSFS_LKM"
+MODDIR="/data/adb/modules/DrRootSuSFS"
+export SUSFS_LKM="/data/adb/DrRootSuSFS_LKM"
 
 banner() {
 	local dir="${1:-$MODDIR}"

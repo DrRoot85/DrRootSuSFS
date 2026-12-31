@@ -4,7 +4,7 @@ import { getString } from './language.js';
 import { FileSelector } from './file_selector.js';
 
 /**
- * Export all ReSuSFS config files (and any UserHub scripts) into a
+ * Export all DrRootSuSFS config files (and any UserHub scripts) into a
  * tar.gz archive under /storage/emulated/0/Download/.
  * @returns {Promise<void>}
  */
@@ -18,9 +18,9 @@ if [ -z "\$(ls -A . 2>/dev/null)" ]; then
 fi
 
 DIR="/storage/emulated/0/Download"
-mkdir -p "\$DIR/ReSuSFS/log"
-TAR_LOG="\$DIR/ReSuSFS/log/ReSuSFS_Export_tar.log"
-OUT="\${DIR}/ReSuSFS_config_\$(date +%Y%m%d_%H%M%S).tar.gz"
+mkdir -p "\$DIR/DrRootSuSFS/log"
+TAR_LOG="\$DIR/DrRootSuSFS/log/DrRootSuSFS_Export_tar.log"
+OUT="\${DIR}/DrRootSuSFS_config_\$(date +%Y%m%d_%H%M%S).tar.gz"
 busybox tar czf "\$OUT" . 2> "\$TAR_LOG"
 
 if [ -f "\$OUT" ]; then

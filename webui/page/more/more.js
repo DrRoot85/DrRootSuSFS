@@ -19,7 +19,7 @@ function openLanguageMenu() {
     languageOverlay.show();
 
     const translateBtn  = document.getElementById('translate-btn');
-    if (translateBtn)  translateBtn.onclick  = (e) => { e.preventDefault(); linkRedirect('https://hosted.weblate.org/engage/ReSuSFS/'); };
+    if (translateBtn)  translateBtn.onclick  = (e) => { e.preventDefault(); linkRedirect('https://hosted.weblate.org/engage/DrRootSuSFS/'); };
 
     if (!languageMenuListener) {
         languageMenuListener = true;
@@ -44,7 +44,7 @@ function openAboutDialog() {
     const repoLink    = document.getElementById('about-repo-link');
     if (authorLink)  authorLink.onclick  = (e) => { e.preventDefault(); linkRedirect('https://github.com/ahmed-alnassif'); };
     if (licenseLink) licenseLink.onclick = (e) => { e.preventDefault(); linkRedirect('https://www.gnu.org/licenses/gpl-3.0.html'); };
-    if (repoLink)    repoLink.onclick    = (e) => { e.preventDefault(); linkRedirect('https://github.com/ahmed-alnassif/ReSuSFS'); };
+    if (repoLink)    repoLink.onclick    = (e) => { e.preventDefault(); linkRedirect('https://github.com/ahmed-alnassif/DrRootSuSFS'); };
 
     exec(`cat ${moduleDirectory}/module.prop`)
         .then(({ errno, stdout }) => {
@@ -91,7 +91,7 @@ function openLogViewer() {
  */
 async function saveLogsToFile() {
     const logs = formatCapturedLogs();
-    const fileName = `/storage/emulated/0/Download/ReSuSFS_logs_${new Date().toISOString().replace(/[:.]/g, '-')}.txt`;
+    const fileName = `/storage/emulated/0/Download/DrRootSuSFS_logs_${new Date().toISOString().replace(/[:.]/g, '-')}.txt`;
     const result = await exec(`
 cat << 'LOG_EOF' > "${fileName}"
 ${logs}
@@ -136,8 +136,8 @@ function refreshLogTerminal() {
 function controlPanelEventlistener() {
     const controlPanel = {
         "language-container": openLanguageMenu,
-        "telegram-group": () => linkRedirect('https://t.me/ahmed_alnassif_tg'),
-        "github-issues": () => linkRedirect('https://github.com/ahmed-alnassif/ReSuSFS/issues/new'),
+        // "telegram-group": () => linkRedirect('https://t.me/ahmed_alnassif_tg'),
+        "github-issues": () => linkRedirect('https://github.com/DrRoot85/DrRootSuSFS/issues/new'),
         "export": exportConfig,
         "restore": restoreConfig,
         "view-webui-log": openLogViewer,

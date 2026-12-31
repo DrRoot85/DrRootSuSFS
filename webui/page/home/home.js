@@ -1,5 +1,5 @@
 import { exec } from 'kernelsu-alt';
-import { basePath, moduleDirectory, filePaths, runReSuSFS, updateUIVisibility, linkRedirect } from '../../utils/util.js';
+import { basePath, moduleDirectory, filePaths, runDrRootSuSFS, updateUIVisibility, linkRedirect } from '../../utils/util.js';
 import { getString } from '../../utils/language.js';
 import { addCopyToClipboardListeners } from '../../utils/docs.js';
 import { exportConfig, restoreConfig } from '../../utils/backup.js';
@@ -124,7 +124,7 @@ async function updateStatus() {
 }
 
 async function getSusfsBin() {
-    const result = await exec(`grep '^SUSFS_BIN=' "${moduleDirectory}/ReSuSFS.sh" | head -n1 | cut -d= -f2`);
+    const result = await exec(`grep '^SUSFS_BIN=' "${moduleDirectory}/DrRootSuSFS.sh" | head -n1 | cut -d= -f2`);
     const path = result.errno === 0 ? result.stdout.trim() : '';
     return path || '/data/adb/ksu/bin/ksu_susfs';
 }
@@ -153,7 +153,7 @@ function setupSupportCard() {
     const closeBtn = document.getElementById('support-card-close');
     if (!card) return;
 
-    if (localStorage.getItem('resusfs_support_dismissed') === '1') {
+    if (localStorage.getItem('DrRootSuSFS_support_dismissed') === '1') {
         card.style.display = 'none';
         return;
     }
@@ -161,7 +161,7 @@ function setupSupportCard() {
     if (card) card.onclick = () => linkRedirect('https://github.com/ahmed-alnassif#-support-my-work');
     closeBtn.onclick = () => {
         card.style.display = 'none';
-        localStorage.setItem('resusfs_support_dismissed', '1');
+        localStorage.setItem('DrRootSuSFS_support_dismissed', '1');
     };
 }
 
@@ -185,8 +185,8 @@ export function mount() {
 
     const actionBtn = document.getElementById('action-btn');
     const forceUpdateButton = document.getElementById('force-update-btn');
-    actionBtn.onclick = () => runReSuSFS('--action');
-    forceUpdateButton.onclick = () => runReSuSFS('--force-update');
+    actionBtn.onclick = () => runDrRootSuSFS('--action');
+    forceUpdateButton.onclick = () => runDrRootSuSFS('--force-update');
 }
 
 export function onShow() {

@@ -2,7 +2,7 @@
 
 set -e
 
-MODULE_NAME="ReSuSFS"
+MODULE_NAME="DrRootSuSFS"
 MODULE_BUILD_NAME="module"
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 BUILD_DIR="${SCRIPT_DIR}/build"

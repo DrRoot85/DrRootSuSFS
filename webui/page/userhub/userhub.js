@@ -1,5 +1,5 @@
 import { exec } from 'kernelsu-alt';
-import { showPrompt, basePath, moduleDirectory, runReSuSFS, updateUIVisibility, formatBracketLine } from '../../utils/util.js';
+import { showPrompt, basePath, moduleDirectory, runDrRootSuSFS, updateUIVisibility, formatBracketLine } from '../../utils/util.js';
 import { getString } from '../../utils/language.js';
 import { openEditor } from '../../utils/editor.js';
 import { FileSelector } from '../../utils/file_selector.js';
@@ -34,7 +34,7 @@ let searchDebounceTimer = null;
  */
 const boxElements = new Map();
 
-const SORT_KEY = 'resusfs_userhub_sort';
+const SORT_KEY = 'DrRootSuSFS_userhub_sort';
 
 /**
  * Read the persisted sort preference, defaulting to name ascending.
@@ -335,7 +335,7 @@ async function setCronEntry(name, expr) {
         ? `touch "${cronFile}"; sed -i "/ ${escaped}$/d" "${cronFile}" 2>/dev/null; echo "${expr} ${name}" >> "${cronFile}"`
         : `sed -i "/ ${escaped}$/d" "${cronFile}" 2>/dev/null`;
     await exec(command);
-    await exec(`sh ${moduleDirectory}/ReSuSFS.sh --sync-cron-scripts`);
+    await exec(`sh ${moduleDirectory}/DrRootSuSFS.sh --sync-cron-scripts`);
 }
 
 /**
@@ -540,7 +540,7 @@ function buildScriptBox(script, postfsState, bootcompletedState, cronExpr, lastR
     el.querySelector('.script-edit-btn').onclick = () => openScriptEditor(name);
     el.querySelector('.script-log-btn').onclick = () => viewCronLog(name);
     el.querySelector('.script-tags-btn').onclick = () => openTagEditor(script);
-    el.querySelector('.script-run-btn').onclick = () => runReSuSFS('--run-script', `${scriptsDir}/${name}`);
+    el.querySelector('.script-run-btn').onclick = () => runDrRootSuSFS('--run-script', `${scriptsDir}/${name}`);
     el.querySelector('.script-delete-btn').onclick = () => deleteScript(name);
 
     const cronTypeSelect = el.querySelector('.cron-type-select');
@@ -798,9 +798,9 @@ async function openScriptEditor(name) {
 
     openEditor(name, content, async (newContent) => {
         const command = `
-            cat << 'ReSuSFSScriptEOF' > ${path}
+            cat << 'DrRootSuSFSScriptEOF' > ${path}
 ${newContent.trim()}
-ReSuSFSScriptEOF
+DrRootSuSFSScriptEOF
             chmod 755 ${path}`;
         const saveResult = await exec(command);
         if (saveResult.errno === 0) {

@@ -1,4 +1,4 @@
-ReSuSFS_apply-cmdline-bootconfig.sh
-ReSuSFS_apply-kstat-add.sh
-ReSuSFS_apply-ksu-settings.sh
-ReSuSFS_apply-uname.sh
+DrRootSuSFS_apply-cmdline-bootconfig.sh
+DrRootSuSFS_apply-kstat-add.sh
+DrRootSuSFS_apply-ksu-settings.sh
+DrRootSuSFS_apply-uname.sh

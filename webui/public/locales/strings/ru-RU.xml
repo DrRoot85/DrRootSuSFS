@@ -99,15 +99,15 @@
     <string name="more_support_view_webui_log">Просмотр журнала WebUI</string>
     <!-- Donate -->
     <string name="donate_title">Пожертвовать</string>
-    <string name="donate_link_label">Поддержите разработку ReSuSFS простым пожертвованием</string>
-    <string name="donate_home_hint">Вам нравится ReSuSFS? Поддержите разработку ниже ❤️</string>
+    <string name="donate_link_label">Поддержите разработку DrRootSuSFS простым пожертвованием</string>
+    <string name="donate_home_hint">Вам нравится DrRootSuSFS? Поддержите разработку ниже ❤️</string>
     <!-- Credits -->
     <string name="credits_title">Кредиты</string>
     <string name="credits_susfs">SuSFS от simonpunk</string>
     <string name="credits_bindhosts">WebUI построен на привязках</string>
     <!-- About -->
     <string name="about_title">О программе</string>
-    <string name="about_open">О ReSuSFS</string>
+    <string name="about_open">О DrRootSuSFS</string>
     <string name="about_author">Автор</string>
     <string name="about_license">Лицензия</string>
     <string name="about_repo">Репозиторий</string>

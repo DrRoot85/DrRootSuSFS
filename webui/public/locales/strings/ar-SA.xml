@@ -99,15 +99,15 @@
     <string name="more_support_view_webui_log">عرض سجل WebUI</string>
     <!-- Donate -->
     <string name="donate_title">تبرع</string>
-    <string name="donate_link_label">دعم تطوير ReSuSFS من خلال تبرع بسيط</string>
-    <string name="donate_home_hint">هل تستمتع بـ ReSuSFS؟ دعم التطوير تحت ❤️</string>
+    <string name="donate_link_label">دعم تطوير DrRootSuSFS من خلال تبرع بسيط</string>
+    <string name="donate_home_hint">هل تستمتع بـ DrRootSuSFS؟ دعم التطوير تحت ❤️</string>
     <!-- Credits -->
     <string name="credits_title">الاعتمادات</string>
     <string name="credits_susfs">SFS بواسطة سيمونبوك</string>
     <string name="credits_bindhosts">WebUI مبني على Bindhosts</string>
     <!-- About -->
     <string name="about_title">حول</string>
-    <string name="about_open">حول ReSuSFS</string>
+    <string name="about_open">حول DrRootSuSFS</string>
     <string name="about_author">المؤلف</string>
     <string name="about_license">الترخيص</string>
     <string name="about_repo">المستودع</string>
